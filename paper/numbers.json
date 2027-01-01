@@ -1,0 +1,314 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "product formula on rows of two to five cells",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "equilibrium after 3n-4 sweeps and not before",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "laws after one sweep in the two orders",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one sweep flips the last cell, four cells, fair bits, every state and order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one period on n+2 sites is one sweep of the n inner sites, n=4 and n=6, every state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one step with virtual cells at the ends is one sweep, n=4 and n=6, every state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "equal nonzero eigenvalues with multiplicities, n=4, p=1/3",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "exactEarlyA": {
+      "auxiliary": false,
+      "key": "exactEarlyA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6283",
+      "tex": "0.6283",
+      "word": null
+    },
+    "exactEarlyB": {
+      "auxiliary": false,
+      "key": "exactEarlyB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6261",
+      "tex": "0.6261",
+      "word": null
+    },
+    "exactEarlyC": {
+      "auxiliary": false,
+      "key": "exactEarlyC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6262",
+      "tex": "0.6262",
+      "word": null
+    },
+    "exactLateA": {
+      "auxiliary": false,
+      "key": "exactLateA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3441",
+      "tex": "0.3441",
+      "word": null
+    },
+    "exactLateB": {
+      "auxiliary": false,
+      "key": "exactLateB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3437",
+      "tex": "0.3437",
+      "word": null
+    },
+    "exactLateC": {
+      "auxiliary": false,
+      "key": "exactLateC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3438",
+      "tex": "0.3438",
+      "word": null
+    },
+    "exactMiddleA": {
+      "auxiliary": false,
+      "key": "exactMiddleA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4927",
+      "tex": "0.4927",
+      "word": null
+    },
+    "exactMiddleB": {
+      "auxiliary": false,
+      "key": "exactMiddleB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4924",
+      "tex": "0.4924",
+      "word": null
+    },
+    "exactMiddleC": {
+      "auxiliary": false,
+      "key": "exactMiddleC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4929",
+      "tex": "0.4929",
+      "word": null
+    },
+    "limitEarlyA": {
+      "auxiliary": false,
+      "key": "limitEarlyA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6280",
+      "tex": "0.6280",
+      "word": null
+    },
+    "limitEarlyB": {
+      "auxiliary": false,
+      "key": "limitEarlyB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6275",
+      "tex": "0.6275",
+      "word": null
+    },
+    "limitEarlyC": {
+      "auxiliary": false,
+      "key": "limitEarlyC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.6273",
+      "tex": "0.6273",
+      "word": null
+    },
+    "limitLateA": {
+      "auxiliary": false,
+      "key": "limitLateA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3446",
+      "tex": "0.3446",
+      "word": null
+    },
+    "limitLateB": {
+      "auxiliary": false,
+      "key": "limitLateB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3444",
+      "tex": "0.3444",
+      "word": null
+    },
+    "limitLateC": {
+      "auxiliary": false,
+      "key": "limitLateC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.3442",
+      "tex": "0.3442",
+      "word": null
+    },
+    "limitMiddleA": {
+      "auxiliary": false,
+      "key": "limitMiddleA",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4954",
+      "tex": "0.4954",
+      "word": null
+    },
+    "limitMiddleB": {
+      "auxiliary": false,
+      "key": "limitMiddleB",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4947",
+      "tex": "0.4947",
+      "word": null
+    },
+    "limitMiddleC": {
+      "auxiliary": false,
+      "key": "limitMiddleC",
+      "note": "",
+      "ratio": null,
+      "raw": "0.4944",
+      "tex": "0.4944",
+      "word": null
+    },
+    "pairPowers": {
+      "auxiliary": false,
+      "key": "pairPowers",
+      "note": "",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": null
+    },
+    "pairRow": {
+      "auxiliary": false,
+      "key": "pairRow",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": null
+    },
+    "rowA": {
+      "auxiliary": false,
+      "key": "rowA",
+      "note": "",
+      "ratio": null,
+      "raw": "000 & 01 & 0 & 1",
+      "tex": "000 & 01 & 0 & 1",
+      "word": null
+    },
+    "rowB": {
+      "auxiliary": false,
+      "key": "rowB",
+      "note": "",
+      "ratio": null,
+      "raw": "001 & 00 & 0 & 0",
+      "tex": "001 & 00 & 0 & 0",
+      "word": null
+    },
+    "rowC": {
+      "auxiliary": false,
+      "key": "rowC",
+      "note": "",
+      "ratio": null,
+      "raw": "010 & 10 & 1 & 1",
+      "tex": "010 & 10 & 1 & 1",
+      "word": null
+    },
+    "rowD": {
+      "auxiliary": false,
+      "key": "rowD",
+      "note": "",
+      "ratio": null,
+      "raw": "011 & 11 & 1 & 2",
+      "tex": "011 & 11 & 1 & 2",
+      "word": null
+    },
+    "rowE": {
+      "auxiliary": false,
+      "key": "rowE",
+      "note": "",
+      "ratio": null,
+      "raw": "100 & 11 & 0 & 1",
+      "tex": "100 & 11 & 0 & 1",
+      "word": null
+    },
+    "rowF": {
+      "auxiliary": false,
+      "key": "rowF",
+      "note": "",
+      "ratio": null,
+      "raw": "101 & 10 & 0 & 0",
+      "tex": "101 & 10 & 0 & 0",
+      "word": null
+    },
+    "rowG": {
+      "auxiliary": false,
+      "key": "rowG",
+      "note": "",
+      "ratio": null,
+      "raw": "110 & 00 & 1 & 1",
+      "tex": "110 & 00 & 1 & 1",
+      "word": null
+    },
+    "rowH": {
+      "auxiliary": false,
+      "key": "rowH",
+      "note": "",
+      "ratio": null,
+      "raw": "111 & 10 & 2 & 2",
+      "tex": "111 & 10 & 2 & 2",
+      "word": null
+    },
+    "swingFifth": {
+      "auxiliary": false,
+      "key": "swingFifth",
+      "note": "",
+      "ratio": null,
+      "raw": "3.137",
+      "tex": "3.137",
+      "word": null
+    },
+    "swingHalf": {
+      "auxiliary": false,
+      "key": "swingHalf",
+      "note": "",
+      "ratio": null,
+      "raw": "1.264",
+      "tex": "1.264",
+      "word": null
+    }
+  }
+}
