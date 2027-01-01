@@ -1,0 +1,767 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.HasJordanChain",
+      "type": "{ι : Type u} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℂ → ℂ → ℕ → Prop",
+      "value": "fun {ι : Type u} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (μ : ℂ) (k : ℕ) =>\n  ∃ (v : ι → ℂ), ((A - μ • 1) ^ k).mulVec v = 0 ∧ ((A - μ • 1) ^ (k - 1)).mulVec v ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.IsDiagonalizable",
+      "type": "{ι : Type u} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℂ → Prop",
+      "value": "fun {ι : Type u} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) =>\n  ∃ (S : Matrix ι ι ℂ) (d : ι → ℂ), IsUnit S ∧ A * S = S * Matrix.diagonal d"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.IsRelabelling",
+      "type": "{m : ℕ} → Equiv.Perm (Fin (m + 1)) → Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)) → Prop",
+      "value": "fun {m : ℕ} (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))) =>\n  ∀ (a b : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        0 ≤ b →\n          b ≤ 1 →\n            ∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)),\n              CutoffRuleCellularAutomatonDriven.rateKernel a b σ x y =\n                CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (h x)\n                  (h y)",
+      "value_typed": "fun {m : ℕ} (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))) =>\n  ∀ (a b : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        0 ≤ b →\n          b ≤ 1 →\n            ∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)),\n              CutoffRuleCellularAutomatonDriven.rateKernel a b σ x y =\n                CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m)\n                  ((h :\n                      CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1))\n                    x)\n                  ((h :\n                      CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1))\n                    y)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.LargestJordanBlock",
+      "type": "{ι : Type u} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℂ → ℂ → ℕ → Prop",
+      "value": "fun {ι : Type u} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (μ : ℂ) (k : ℕ) =>\n  IsGreatest {j : ℕ | CutoffRuleCellularAutomatonDriven.HasJordanChain A μ j} k"
+    },
+    {
+      "equations": [
+        {
+          "name": "CutoffRuleCellularAutomatonDriven.SecondCellZero.eq_1",
+          "statement": "∀ {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.SecondCellZero x = (CutoffRuleCellularAutomatonDriven.rightNbr x 0 = false)"
+        }
+      ],
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.SecondCellZero",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → Prop",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  CutoffRuleCellularAutomatonDriven.rightNbr x 0 = false"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.State",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => Fin n → Bool"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.arrivalLaw",
+      "type": "{m : ℕ} →\n  ℝ →\n    ℝ →\n      Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)) →\n        CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)))\n    (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ)\n    (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  if CutoffRuleCellularAutomatonDriven.clock (h y) % 2 = (CutoffRuleCellularAutomatonDriven.clock (h x) + t) % 2 then\n    CutoffRuleCellularAutomatonDriven.eqLaw a b (h y)\n  else 0",
+      "value_typed": "fun {m : ℕ} (a b : ℝ) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)))\n    (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ)\n    (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  if\n      CutoffRuleCellularAutomatonDriven.clock\n            ((h : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1))\n              y) %\n          2 =\n        (CutoffRuleCellularAutomatonDriven.clock\n              ((h : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1))\n                x) +\n            t) %\n          2 then\n    CutoffRuleCellularAutomatonDriven.eqLaw a b\n      ((h : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1)) y)\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.baseOrder",
+      "type": "(m : ℕ) → Equiv.Perm (Fin (m + 1))",
+      "value": "fun (m : ℕ) => Equiv.trans Fin.revPerm (finRotate (m + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.bitKernel",
+      "type": "{n : ℕ} →\n  ℝ →\n    Equiv.Perm (Fin n) →\n      Matrix (CutoffRuleCellularAutomatonDriven.State n) (CutoffRuleCellularAutomatonDriven.State n) ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (σ : Equiv.Perm (Fin n)) (x y : CutoffRuleCellularAutomatonDriven.State n) =>\n  (if CutoffRuleCellularAutomatonDriven.sweep σ true x = y then p else 0) +\n    if CutoffRuleCellularAutomatonDriven.sweep σ false x = y then 1 - p else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "CutoffRuleCellularAutomatonDriven.classLaw.eq_1",
+          "statement": "∀ {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ) (y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.classLaw x t y = if y (Fin.last m) = (x (Fin.last m) ^^ decide (t % 2 = 1)) then (1 / 2) ^ m else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℝ",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ)\n    (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  if y (Fin.last m) = (x (Fin.last m) ^^ decide (t % 2 = 1)) then (1 / 2) ^ m else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.clock",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  CutoffRuleCellularAutomatonDriven.rho x +\n    ∑ i : Fin m, if ↑i = 0 then 0 else (CutoffRuleCellularAutomatonDriven.word x i).toNat",
+      "value_typed": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  CutoffRuleCellularAutomatonDriven.rho x +\n    ∑ i : Fin m, if (↑i : ℕ) = 0 then 0 else (CutoffRuleCellularAutomatonDriven.word x i).toNat"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.complexKernel",
+      "type": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      Equiv.Perm (Fin n) →\n        Matrix (CutoffRuleCellularAutomatonDriven.State n) (CutoffRuleCellularAutomatonDriven.State n) ℂ",
+      "value": "fun {n : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin n)) =>\n  (CutoffRuleCellularAutomatonDriven.rateKernel a b σ).map fun (r : ℝ) => ↑r",
+      "value_typed": "fun {n : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin n)) =>\n  (CutoffRuleCellularAutomatonDriven.rateKernel a b σ).map fun (r : ℝ) => (↑r : ℂ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "CutoffRuleCellularAutomatonDriven.cyclicIndex.eq_1",
+          "statement": "∀ {m : ℕ} (J : ℕ) (i : Fin m), CutoffRuleCellularAutomatonDriven.cyclicIndex J i = ⟨(J + (↑i : ℕ)) % m, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.cyclicIndex",
+      "type": "{m : ℕ} → ℕ → Fin m → Fin m",
+      "value": "fun {m : ℕ} (J : ℕ) (i : Fin m) => ⟨(J + ↑i) % m, ⋯⟩",
+      "value_typed": "fun {m : ℕ} (J : ℕ) (i : Fin m) => ⟨(J + (↑i : ℕ)) % m, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.eqLaw",
+      "type": "{m : ℕ} → ℝ → ℝ → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  ∏ i : Fin m, CutoffRuleCellularAutomatonDriven.letterLaw a b (CutoffRuleCellularAutomatonDriven.word y i)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.erf",
+      "type": "ℝ → ℝ",
+      "value": "fun (s : ℝ) => 2 / √Real.pi * ∫ (v : ℝ) in 0..s, Real.exp (-v ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.flipRate",
+      "type": "{n : ℕ} → ℝ → ℝ → CutoffRuleCellularAutomatonDriven.State n → Fin n → ℝ",
+      "value": "fun {n : ℕ} (a b : ℝ) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if ↑i = 0 then if CutoffRuleCellularAutomatonDriven.rightNbr x i = true then 1 else if x i = true then b else a\n  else\n    if\n        (CutoffRuleCellularAutomatonDriven.leftNbr false x i || CutoffRuleCellularAutomatonDriven.rightNbr x i) =\n          true then\n      1\n    else 0",
+      "value_typed": "fun {n : ℕ} (a b : ℝ) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if (↑i : ℕ) = 0 then if CutoffRuleCellularAutomatonDriven.rightNbr x i = true then 1 else if x i = true then b else a\n  else\n    if\n        (CutoffRuleCellularAutomatonDriven.leftNbr false x i || CutoffRuleCellularAutomatonDriven.rightNbr x i) =\n          true then\n      1\n    else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "CutoffRuleCellularAutomatonDriven.leftNbr.eq_1",
+          "statement": "∀ {n : ℕ} (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n), CutoffRuleCellularAutomatonDriven.leftNbr L x i = if (↑i : ℕ) = 0 then L else x ⟨(↑i : ℕ) - 1, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.leftNbr",
+      "type": "{n : ℕ} → Bool → CutoffRuleCellularAutomatonDriven.State n → Fin n → Bool",
+      "value": "fun {n : ℕ} (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if ↑i = 0 then L else x ⟨↑i - 1, ⋯⟩",
+      "value_typed": "fun {n : ℕ} (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if (↑i : ℕ) = 0 then L else x ⟨(↑i : ℕ) - 1, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.letterKernel",
+      "type": "ℝ → ℝ → Matrix Bool Bool ℝ",
+      "value": "fun (a b : ℝ) (u w : Bool) => if u = true then if w = true then b else 1 - b else if w = true then 1 - a else a"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.letterLaw",
+      "type": "ℝ → ℝ → Bool → ℝ",
+      "value": "fun (a b : ℝ) (w : Bool) => if w = true then (1 - a) / (1 - (a + b - 1)) else (1 - b) / (1 - (a + b - 1))"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "type": "ℝ → ℝ",
+      "value": "fun (q : ℝ) => (1 - q ^ 2) / (2 * Real.log (1 / q)) * Real.exp (2 * Real.log (1 / q) / (1 - q ^ 2) - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.profile",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (q y : ℝ) => q ^ (2 * ⌊y⌋) * (1 - (1 - q ^ 2) * Int.fract y)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.rateKernel",
+      "type": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      Equiv.Perm (Fin n) →\n        Matrix (CutoffRuleCellularAutomatonDriven.State n) (CutoffRuleCellularAutomatonDriven.State n) ℝ",
+      "value": "fun {n : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin n)) =>\n  (List.map (fun (k : Fin n) => CutoffRuleCellularAutomatonDriven.siteKernel a b (σ k)) (List.finRange n)).prod",
+      "value_typed": "fun {n : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin n)) =>\n  (List.map (fun (k : Fin n) => CutoffRuleCellularAutomatonDriven.siteKernel a b ((σ : Fin n → Fin n) k))\n      (List.finRange n)).prod"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.rateStartDist",
+      "type": "{m : ℕ} →\n  ℝ →\n    ℝ →\n      Equiv.Perm (Fin (m + 1)) →\n        Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)) →\n          CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)))\n    (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ) =>\n  1 / 2 *\n    ∑ y : CutoffRuleCellularAutomatonDriven.State (m + 1),\n      |(CutoffRuleCellularAutomatonDriven.rateKernel a b σ ^ t) x y -\n          CutoffRuleCellularAutomatonDriven.arrivalLaw a b h x t y|"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.rateWorstDist",
+      "type": "{m : ℕ} → ℝ → ℝ → Equiv.Perm (Fin (m + 1)) → Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)) → ℕ → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1)))\n    (t : ℕ) =>\n  ⨆ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateStartDist a b σ h x t"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.rho",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) =>\n  CutoffRuleCellularAutomatonDriven.visitTime (CutoffRuleCellularAutomatonDriven.zeroBitRun x) 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.rightNbr",
+      "type": "{n : ℕ} → CutoffRuleCellularAutomatonDriven.State n → Fin n → Bool",
+      "value": "fun {n : ℕ} (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if h : ↑i + 1 < n then x ⟨↑i + 1, h⟩ else true",
+      "value_typed": "fun {n : ℕ} (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  if h : (↑i : ℕ) + 1 < n then x ⟨(↑i : ℕ) + 1, h⟩ else true"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.siteKernel",
+      "type": "{n : ℕ} →\n  ℝ → ℝ → Fin n → Matrix (CutoffRuleCellularAutomatonDriven.State n) (CutoffRuleCellularAutomatonDriven.State n) ℝ",
+      "value": "fun {n : ℕ} (a b : ℝ) (i : Fin n) (x y : CutoffRuleCellularAutomatonDriven.State n) =>\n  (if (Function.update x i !x i) = y then CutoffRuleCellularAutomatonDriven.flipRate a b x i else 0) +\n    if x = y then 1 - CutoffRuleCellularAutomatonDriven.flipRate a b x i else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.sweep",
+      "type": "{n : ℕ} →\n  Equiv.Perm (Fin n) → Bool → CutoffRuleCellularAutomatonDriven.State n → CutoffRuleCellularAutomatonDriven.State n",
+      "value": "fun {n : ℕ} (σ : Equiv.Perm (Fin n)) (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) =>\n  List.foldl\n    (fun (y : CutoffRuleCellularAutomatonDriven.State n) (k : Fin n) =>\n      CutoffRuleCellularAutomatonDriven.update L y (σ k))\n    x (List.finRange n)",
+      "value_typed": "fun {n : ℕ} (σ : Equiv.Perm (Fin n)) (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) =>\n  List.foldl\n    (fun (y : CutoffRuleCellularAutomatonDriven.State n) (k : Fin n) =>\n      CutoffRuleCellularAutomatonDriven.update L y ((σ : Fin n → Fin n) k))\n    x (List.finRange n)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.tailSum",
+      "type": "{m : ℕ} → (Fin m → Bool) → ℕ",
+      "value": "fun {m : ℕ} (w : Fin m → Bool) => ∑ i : Fin m, if ↑i = 0 then 0 else (w i).toNat",
+      "value_typed": "fun {m : ℕ} (w : Fin m → Bool) => ∑ i : Fin m, if (↑i : ℕ) = 0 then 0 else (w i).toNat"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.update",
+      "type": "{n : ℕ} → Bool → CutoffRuleCellularAutomatonDriven.State n → Fin n → CutoffRuleCellularAutomatonDriven.State n",
+      "value": "fun {n : ℕ} (L : Bool) (x : CutoffRuleCellularAutomatonDriven.State n) (i : Fin n) =>\n  Function.update x i\n    (x i ^^ (CutoffRuleCellularAutomatonDriven.leftNbr L x i || CutoffRuleCellularAutomatonDriven.rightNbr x i))"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.visitTime",
+      "type": "{m : ℕ} → (ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1)) → ℕ → ℕ",
+      "value": "fun {m : ℕ} (X : ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1)) (i : ℕ) =>\n  Nat.nth (fun (t : ℕ) => CutoffRuleCellularAutomatonDriven.SecondCellZero (X t)) i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "type": "ℝ → ℝ → ℕ → ℕ",
+      "value": "fun (q θ : ℝ) (m : ℕ) => ⌊↑m * Real.log ↑m / Real.log (1 / q) + θ * ↑m⌋₊",
+      "value_typed": "fun (q θ : ℝ) (m : ℕ) => ⌊(↑m : ℝ) * Real.log (↑m : ℝ) / Real.log (1 / q) + θ * (↑m : ℝ)⌋₊"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.word",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → Fin m → Bool",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (i : Fin m) =>\n  CutoffRuleCellularAutomatonDriven.zeroBitRun x\n    (CutoffRuleCellularAutomatonDriven.visitTime (CutoffRuleCellularAutomatonDriven.zeroBitRun x) ↑i) 0",
+      "value_typed": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (i : Fin m) =>\n  CutoffRuleCellularAutomatonDriven.zeroBitRun x\n    (CutoffRuleCellularAutomatonDriven.visitTime (CutoffRuleCellularAutomatonDriven.zeroBitRun x) (↑i : ℕ)) 0"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.wordDistance",
+      "type": "{m : ℕ} → ℝ → ℝ → ℕ → (Fin m → Bool) → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (J : ℕ) (u : Fin m → Bool) =>\n  1 / 2 *\n    ∑ w : Fin m → Bool,\n      |(CutoffRuleCellularAutomatonDriven.wordStep a b ^ J) u w - CutoffRuleCellularAutomatonDriven.wordLaw a b w|"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.wordLaw",
+      "type": "{m : ℕ} → ℝ → ℝ → (Fin m → Bool) → ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (w : Fin m → Bool) => ∏ i : Fin m, CutoffRuleCellularAutomatonDriven.letterLaw a b (w i)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.wordStep",
+      "type": "{m : ℕ} → ℝ → ℝ → Matrix (Fin m → Bool) (Fin m → Bool) ℝ",
+      "value": "fun {m : ℕ} (a b : ℝ) (u w : Fin m → Bool) =>\n  ∏ i : Fin m,\n    if h : ↑i + 1 < m then if w i = u ⟨↑i + 1, h⟩ then 1 else 0\n    else CutoffRuleCellularAutomatonDriven.letterKernel a b (u ⟨0, ⋯⟩) (w i)",
+      "value_typed": "fun {m : ℕ} (a b : ℝ) (u w : Fin m → Bool) =>\n  ∏ i : Fin m,\n    if h : (↑i : ℕ) + 1 < m then if w i = u ⟨(↑i : ℕ) + 1, h⟩ then 1 else 0\n    else CutoffRuleCellularAutomatonDriven.letterKernel a b (u ⟨0, ⋯⟩) (w i)"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "type": "{m : ℕ} → ℝ → Equiv.Perm (Fin (m + 1)) → ℕ → ℝ",
+      "value": "fun {m : ℕ} (p : ℝ) (σ : Equiv.Perm (Fin (m + 1))) (t : ℕ) =>\n  ⨆ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)),\n    1 / 2 *\n      ∑ y : CutoffRuleCellularAutomatonDriven.State (m + 1),\n        |(CutoffRuleCellularAutomatonDriven.bitKernel p σ ^ t) x y - CutoffRuleCellularAutomatonDriven.classLaw x t y|"
+    },
+    {
+      "kind": "def",
+      "name": "CutoffRuleCellularAutomatonDriven.zeroBitRun",
+      "type": "{m : ℕ} → CutoffRuleCellularAutomatonDriven.State (m + 1) → ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1)",
+      "value": "fun {m : ℕ} (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ) =>\n  (CutoffRuleCellularAutomatonDriven.sweep (CutoffRuleCellularAutomatonDriven.baseOrder m) false)^[t] x"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.HasJordanChain",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.arrivalLaw",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.balanced_rates",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.comparison_inequalities",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.coordinates_bijective",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cyclicIndex",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.distance_example",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.equilibrium",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.equilibrium_equal_rates",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.erf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.erf",
+      "details": [
+        "Real.sqrt",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.leftNbr",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.letterLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_orders",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.rateStartDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.rateWorstDist",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.step_changes_class",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.transition_formula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.wordDistance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "statement": "∀ (κ : ℝ), 0 < κ → κ < 1 → ∀ (a b : ℝ), a = 1 ∧ b = κ ∨ a = κ ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → a + b - 1 = κ ∧ (∀ e < 2, ∃ (y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock y % 2 = e ∧ CutoffRuleCellularAutomatonDriven.eqLaw a b y = 1 ∧ ∀ (z : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock z % 2 = e → z ≠ y → CutoffRuleCellularAutomatonDriven.eqLaw a b z = 0) ∧ ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (t : ℕ), 1 - Real.exp (-(↑m * κ ^ (↑t / (2 * ↑m) + 3 / 2))) ≤ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ∧ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ ↑m * κ ^ (↑t / (2 * ↑m) - 3 / 2)",
+      "statement_sha256": "96be3852c04c6b13176ef4f3dbfe0b7dfba7346ab9da7fa69757ed6b535af08d",
+      "statement_typed": "∀ (κ : ℝ), 0 < κ → κ < 1 → ∀ (a b : ℝ), a = 1 ∧ b = κ ∨ a = κ ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → a + b - 1 = κ ∧ (∀ e < 2, ∃ (y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock y % 2 = e ∧ CutoffRuleCellularAutomatonDriven.eqLaw a b y = 1 ∧ ∀ (z : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock z % 2 = e → z ≠ y → CutoffRuleCellularAutomatonDriven.eqLaw a b z = 0) ∧ ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (t : ℕ), 1 - Real.exp (-((↑m : ℝ) * κ ^ ((↑t : ℝ) / (2 * (↑m : ℝ)) + 3 / 2))) ≤ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ∧ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ (↑m : ℝ) * κ ^ ((↑t : ℝ) / (2 * (↑m : ℝ)) - 3 / 2)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.balanced_rates",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → a + b = 1 → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → (∀ (t : ℕ), 3 * (m + 1) - 4 ≤ t → CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t = 0) ∧ (0 < a → a < 1 → 0 < CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h (3 * (m + 1) - 5) ∧ (∀ μ ∈ spectrum ℂ (CutoffRuleCellularAutomatonDriven.complexKernel a b σ), μ ≠ 0 → μ = 1 ∨ μ = -1) ∧ Polynomial.rootMultiplicity 1 (CutoffRuleCellularAutomatonDriven.complexKernel a b σ).charpoly = 1 ∧ Polynomial.rootMultiplicity (-1) (CutoffRuleCellularAutomatonDriven.complexKernel a b σ).charpoly = 1 ∧ CutoffRuleCellularAutomatonDriven.LargestJordanBlock (CutoffRuleCellularAutomatonDriven.complexKernel a b σ) 0 (3 * (m + 1) - 4))",
+      "statement_sha256": "c7f2b821e83bd3d66070d6f85e4577243b652d5e4aa69278ea0dc497829708cb"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 0 ∧ b = 0) → ¬(a = 1 ∧ b = 1) → ∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t J : ℕ) (h : ℝ), 1 ≤ h → (↑J ≤ (↑t - ↑(CutoffRuleCellularAutomatonDriven.clock x) + CutoffRuleCellularAutomatonDriven.letterLaw a b true * ↑m) / 2 - h → CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t ≤ CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) + 2 * Real.exp (-(2 * h ^ 2 / ↑m))) ∧ ((↑t - ↑(CutoffRuleCellularAutomatonDriven.clock x) + CutoffRuleCellularAutomatonDriven.letterLaw a b true * ↑m) / 2 + h ≤ ↑J → CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) - Real.exp (-(2 * h ^ 2 / ↑m)) ≤ CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t)",
+      "statement_sha256": "b2dd3e0d4db2caec84979962c21e553f06cc9ed18dc00e4bda93aaa04631317a",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 0 ∧ b = 0) → ¬(a = 1 ∧ b = 1) → ∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t J : ℕ) (h : ℝ), 1 ≤ h → ((↑J : ℝ) ≤ ((↑t : ℝ) - (↑(CutoffRuleCellularAutomatonDriven.clock x) : ℝ) + CutoffRuleCellularAutomatonDriven.letterLaw a b true * (↑m : ℝ)) / 2 - h → CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t ≤ CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) + 2 * Real.exp (-(2 * h ^ 2 / (↑m : ℝ)))) ∧ (((↑t : ℝ) - (↑(CutoffRuleCellularAutomatonDriven.clock x) : ℝ) + CutoffRuleCellularAutomatonDriven.letterLaw a b true * (↑m : ℝ)) / 2 + h ≤ (↑J : ℝ) → CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) - Real.exp (-(2 * h ^ 2 / (↑m : ℝ))) ≤ CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.comparison_inequalities",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 0 ∧ b = 0) → ¬(a = 1 ∧ b = 1) → ∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t J : ℕ), (CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t ≤ CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) + ∑ y : CutoffRuleCellularAutomatonDriven.State (m + 1), if CutoffRuleCellularAutomatonDriven.clock y % 2 = (CutoffRuleCellularAutomatonDriven.clock x + t) % 2 ∧ t + CutoffRuleCellularAutomatonDriven.clock y < 2 * J + CutoffRuleCellularAutomatonDriven.clock x then CutoffRuleCellularAutomatonDriven.eqLaw a b y else 0) ∧ CutoffRuleCellularAutomatonDriven.wordDistance a b J (CutoffRuleCellularAutomatonDriven.word x) ≤ CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) x t + ∑ W : Fin m → Bool, if 2 * J + CutoffRuleCellularAutomatonDriven.clock x < t + CutoffRuleCellularAutomatonDriven.tailSum W then CutoffRuleCellularAutomatonDriven.wordLaw a b W else 0",
+      "statement_sha256": "9810264562a9bd2d9c0cf70fb1b16ed4e0956e16f2a014f9a466365aacddbf41"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.coordinates_bijective",
+      "statement": "∀ (m : ℕ) (hm : 1 ≤ m), Set.BijOn (fun (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) => (CutoffRuleCellularAutomatonDriven.word x, CutoffRuleCellularAutomatonDriven.rho x)) Set.univ {q : (Fin m → Bool) × ℕ | q.2 + (q.1 ⟨m - 1, ⋯⟩).toNat ≤ 1 + (q.1 ⟨0, hm⟩).toNat} ∧ (∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock x ≤ m) ∧ (∃ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock x = 0) ∧ ∃ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.clock x = m",
+      "statement_sha256": "ec6408dfa83af7e32c5a8d3ebeca455777264a89aa45cc7c3a1e63084f44fdfc"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.coordinates_deterministic",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ∀ (X : ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1)), (∀ (t : ℕ), 0 < CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (X t) (X (t + 1))) → {t : ℕ | CutoffRuleCellularAutomatonDriven.SecondCellZero (X t)}.Infinite ∧ CutoffRuleCellularAutomatonDriven.visitTime X 0 = CutoffRuleCellularAutomatonDriven.rho (X 0) ∧ ∀ (i : Fin m), X (CutoffRuleCellularAutomatonDriven.visitTime X ↑i) 0 = CutoffRuleCellularAutomatonDriven.word (X 0) i",
+      "statement_sha256": "3f865dc148ff82e724eae057ec685d61fe15a51801c427018da51ebe9a09e427",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ∀ (X : ℕ → CutoffRuleCellularAutomatonDriven.State (m + 1)), (∀ (t : ℕ), 0 < CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (X t) (X (t + 1))) → {t : ℕ | CutoffRuleCellularAutomatonDriven.SecondCellZero (X t)}.Infinite ∧ CutoffRuleCellularAutomatonDriven.visitTime X 0 = CutoffRuleCellularAutomatonDriven.rho (X 0) ∧ ∀ (i : Fin m), X (CutoffRuleCellularAutomatonDriven.visitTime X (↑i : ℕ)) 0 = CutoffRuleCellularAutomatonDriven.word (X 0) i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "statement": "∀ (κ : ℝ), 0 < κ → κ < 1 → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (a b : ℝ), a = 1 ∧ b = κ ∨ a = κ ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ ε} T ∧ |↑T - 2 * (↑(m + 1) * Real.log ↑(m + 1)) / Real.log (1 / κ)| ≤ C * ↑(m + 1)",
+      "statement_sha256": "adaf78b7e8894f6db1ac281aecec1c6e25ffa2e18411931572c8006d67a19413",
+      "statement_typed": "∀ (κ : ℝ), 0 < κ → κ < 1 → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (a b : ℝ), a = 1 ∧ b = κ ∨ a = κ ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ ε} T ∧ |(↑T : ℝ) - 2 * ((↑(m + 1) : ℝ) * Real.log (↑(m + 1) : ℝ)) / Real.log (1 / κ)| ≤ C * (↑(m + 1) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))), ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.worstDist p σ t ≤ ε} T ∧ |↑T - ↑(m + 1) * Real.log ↑(m + 1) / Real.log (1 / |2 * p - 1|)| ≤ C * ↑(m + 1)",
+      "statement_sha256": "3139d2135d2334f9fcebe0a42eb2b7c50c779668afe02c8f698047fc12f0d1ec",
+      "statement_typed": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))), ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.worstDist p σ t ≤ ε} T ∧ |(↑T : ℝ) - (↑(m + 1) : ℝ) * Real.log (↑(m + 1) : ℝ) / Real.log (1 / |2 * p - 1|)| ≤ C * (↑(m + 1) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "statement": "∀ (a b : ℝ), 0 ≤ a → a < 1 → 0 ≤ b → b < 1 → ¬(a = 0 ∧ b = 0) → a + b ≠ 1 → (0 < |a + b - 1| ∧ |a + b - 1| < 1) ∧ ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ ε} T ∧ |↑T - ↑(m + 1) * Real.log ↑(m + 1) / Real.log (1 / |a + b - 1|)| ≤ C * ↑(m + 1)",
+      "statement_sha256": "b3ad13d1e8e9dbdbccf1648df483b3d79f2561459a8800540beaca2ab1649a3e",
+      "statement_typed": "∀ (a b : ℝ), 0 ≤ a → a < 1 → 0 ≤ b → b < 1 → ¬(a = 0 ∧ b = 0) → a + b ≠ 1 → (0 < |a + b - 1| ∧ |a + b - 1| < 1) ∧ ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∃ (T : ℕ), IsLeast {t : ℕ | CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t ≤ ε} T ∧ |(↑T : ℝ) - (↑(m + 1) : ℝ) * Real.log (↑(m + 1) : ℝ) / Real.log (1 / |a + b - 1|)| ≤ C * (↑(m + 1) : ℝ)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.distance_example",
+      "statement": "(∀ (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (1 + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling (Equiv.refl (Fin (1 + 1))) h → CutoffRuleCellularAutomatonDriven.rateStartDist (1 / 2) (1 / 2) (Equiv.refl (Fin (1 + 1))) h (fun (x : Fin (1 + 1)) => false) 1 = 0) ∧ ∀ (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (1 + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling (Equiv.swap 0 1) h → CutoffRuleCellularAutomatonDriven.rateStartDist (1 / 2) (1 / 2) (Equiv.swap 0 1) h (fun (x : Fin (1 + 1)) => false) 1 = 1 / 2",
+      "statement_sha256": "d2ee3d2ba3901c26799b0d1dcfc0c135dd8b5d907b6fab3660a49d31706c4615"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.distance_of_order",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 1 ∧ b = 1) → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (t : ℕ), (∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateStartDist a b σ h x t = CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) (h x) t) ∧ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t = CutoffRuleCellularAutomatonDriven.rateWorstDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) t",
+      "statement_sha256": "98ef719613e9d097dd95a06cdb99c53db58e167c9c7b853b53e36a51bb1043c5",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 1 ∧ b = 1) → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (t : ℕ), (∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateStartDist a b σ h x t = CutoffRuleCellularAutomatonDriven.rateStartDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) ((h : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1)) x) t) ∧ CutoffRuleCellularAutomatonDriven.rateWorstDist a b σ h t = CutoffRuleCellularAutomatonDriven.rateWorstDist a b (CutoffRuleCellularAutomatonDriven.baseOrder m) (Equiv.refl (CutoffRuleCellularAutomatonDriven.State (m + 1))) t"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.equilibrium",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ¬(a = 0 ∧ b = 0) → ¬(a = 1 ∧ b = 1) → (∀ (y : CutoffRuleCellularAutomatonDriven.State (m + 1)), 0 ≤ CutoffRuleCellularAutomatonDriven.eqLaw a b y) ∧ (∀ e < 2, (∑ y : CutoffRuleCellularAutomatonDriven.State (m + 1), if CutoffRuleCellularAutomatonDriven.clock y % 2 = e then CutoffRuleCellularAutomatonDriven.eqLaw a b y else 0) = 1) ∧ Matrix.vecMul (fun (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) => CutoffRuleCellularAutomatonDriven.eqLaw a b y) (CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m)) = fun (y : CutoffRuleCellularAutomatonDriven.State (m + 1)) => CutoffRuleCellularAutomatonDriven.eqLaw a b y",
+      "statement_sha256": "d56d8bd3ac3d14a19d9ed0fcebb7a12defd9bb9246461066f5ed02d3b7a9825b"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.equilibrium_equal_rates",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a : ℝ), 0 ≤ a → a < 1 → ∀ (y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.eqLaw a a y = (1 / 2) ^ m",
+      "statement_sha256": "e5f4095b661f2d4284fb8bc077ff1c4268e5404e4fca2f1bc5d64d96234ef590"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.letter_chain",
+      "statement": "∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → (∀ (u w : Bool), 0 ≤ CutoffRuleCellularAutomatonDriven.letterKernel a b u w) ∧ (∀ (u : Bool), ∑ w : Bool, CutoffRuleCellularAutomatonDriven.letterKernel a b u w = 1) ∧ (CutoffRuleCellularAutomatonDriven.letterKernel a b).charpoly = (Polynomial.X - Polynomial.C 1) * (Polynomial.X - Polynomial.C (a + b - 1)) ∧ (¬(a = 1 ∧ b = 1) → (∀ (w : Bool), 0 ≤ CutoffRuleCellularAutomatonDriven.letterLaw a b w) ∧ ∑ w : Bool, CutoffRuleCellularAutomatonDriven.letterLaw a b w = 1 ∧ Matrix.vecMul (CutoffRuleCellularAutomatonDriven.letterLaw a b) (CutoffRuleCellularAutomatonDriven.letterKernel a b) = CutoffRuleCellularAutomatonDriven.letterLaw a b)",
+      "statement_sha256": "9a8c648b25c7dd4aac31439716f3ec6942f59dc10721b4a8ba439e2ee63dfc35",
+      "statement_typed": "∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → (∀ (u w : Bool), 0 ≤ CutoffRuleCellularAutomatonDriven.letterKernel a b u w) ∧ (∀ (u : Bool), ∑ w : Bool, CutoffRuleCellularAutomatonDriven.letterKernel a b u w = 1) ∧ (CutoffRuleCellularAutomatonDriven.letterKernel a b).charpoly = (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) 1) * (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (a + b - 1)) ∧ (¬(a = 1 ∧ b = 1) → (∀ (w : Bool), 0 ≤ CutoffRuleCellularAutomatonDriven.letterLaw a b w) ∧ ∑ w : Bool, CutoffRuleCellularAutomatonDriven.letterLaw a b w = 1 ∧ Matrix.vecMul (CutoffRuleCellularAutomatonDriven.letterLaw a b) (CutoffRuleCellularAutomatonDriven.letterKernel a b) = CutoffRuleCellularAutomatonDriven.letterLaw a b)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.random_bit_case",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → ∀ (σ : Equiv.Perm (Fin (m + 1))), CutoffRuleCellularAutomatonDriven.rateKernel p p σ = CutoffRuleCellularAutomatonDriven.bitKernel p σ ∧ Function.Bijective (CutoffRuleCellularAutomatonDriven.sweep σ false) ∧ Function.Bijective (CutoffRuleCellularAutomatonDriven.sweep σ true) ∧ (p < 1 → ∀ (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (t : ℕ), (∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.arrivalLaw p p h x t y = CutoffRuleCellularAutomatonDriven.classLaw x t y) ∧ CutoffRuleCellularAutomatonDriven.rateWorstDist p p σ h t = CutoffRuleCellularAutomatonDriven.worstDist p σ t)",
+      "statement_sha256": "708cf239b39542b99d0eefbda8f4d585b15f93679f4a3e5fb868ae16ce7baba5"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (θ : ℝ) (σ : (m : ℕ) → Equiv.Perm (Fin (m + 1))), {L : ℝ | MapClusterPt L Filter.atTop fun (m : ℕ) => CutoffRuleCellularAutomatonDriven.worstDist p (σ m) (CutoffRuleCellularAutomatonDriven.windowTime |2 * p - 1| θ m)} = Set.Icc (CutoffRuleCellularAutomatonDriven.erf √(|2 * p - 1| ^ (θ - 1 / 2) / 8)) (CutoffRuleCellularAutomatonDriven.erf √(CutoffRuleCellularAutomatonDriven.oscillation |2 * p - 1| * |2 * p - 1| ^ (θ - 1 / 2) / 8)) ∧ 1 < CutoffRuleCellularAutomatonDriven.oscillation |2 * p - 1|",
+      "statement_sha256": "fcdca37bc3091859177cec5c3f8432fd4d2b3356f832d396de33934a7172b42c"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.random_bit_orders",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → (∀ (m : ℕ), 1 ≤ m → ∀ (σ τ : Equiv.Perm (Fin (m + 1))) (t : ℕ), CutoffRuleCellularAutomatonDriven.worstDist p σ t = CutoffRuleCellularAutomatonDriven.worstDist p τ t) ∧ 1 / 2 * ∑ y : CutoffRuleCellularAutomatonDriven.State (1 + 1), |(CutoffRuleCellularAutomatonDriven.bitKernel p (Equiv.refl (Fin (1 + 1))) ^ 1) (fun (x : Fin (1 + 1)) => false) y - CutoffRuleCellularAutomatonDriven.classLaw (fun (x : Fin (1 + 1)) => false) 1 y| = |p - 1 / 2| ∧ 1 / 2 * ∑ y : CutoffRuleCellularAutomatonDriven.State (1 + 1), |(CutoffRuleCellularAutomatonDriven.bitKernel p (Equiv.swap 0 1) ^ 1) (fun (x : Fin (1 + 1)) => false) y - CutoffRuleCellularAutomatonDriven.classLaw (fun (x : Fin (1 + 1)) => false) 1 y| = 1 / 2 ∧ |p - 1 / 2| < 1 / 2",
+      "statement_sha256": "116b64fc4557a857c33697060fc8e66bbf134d5fd743d79766343272d8c82b4e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (t : ℕ), |CutoffRuleCellularAutomatonDriven.worstDist p σ t - CutoffRuleCellularAutomatonDriven.erf √(↑m * CutoffRuleCellularAutomatonDriven.profile |2 * p - 1| (↑t / (2 * ↑m) - 1 / 4) / 8)| ≤ δ",
+      "statement_sha256": "962441100987204062234424c5abee73b5d792f413f3ab9f1aea72e430e07353",
+      "statement_typed": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (t : ℕ), |CutoffRuleCellularAutomatonDriven.worstDist p σ t - CutoffRuleCellularAutomatonDriven.erf √((↑m : ℝ) * CutoffRuleCellularAutomatonDriven.profile |2 * p - 1| ((↑t : ℝ) / (2 * (↑m : ℝ)) - 1 / 4) / 8)| ≤ δ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ), |CutoffRuleCellularAutomatonDriven.rateStartDist p p σ h x t - CutoffRuleCellularAutomatonDriven.erf √(↑m * CutoffRuleCellularAutomatonDriven.profile |2 * p - 1| ((↑t - ↑(CutoffRuleCellularAutomatonDriven.clock (h x))) / (2 * ↑m) + 1 / 4) / 8)| ≤ δ",
+      "statement_sha256": "0ffb09ccd98131f53bc30cb3134c696a912f497b28b2c0cd88399a00137eb3ea",
+      "statement_typed": "∀ (p : ℝ), 0 < p → p < 1 → p ≠ 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (M : ℕ), ∀ (m : ℕ), M ≤ m → 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))) (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h → ∀ (x : CutoffRuleCellularAutomatonDriven.State (m + 1)) (t : ℕ), |CutoffRuleCellularAutomatonDriven.rateStartDist p p σ h x t - CutoffRuleCellularAutomatonDriven.erf √((↑m : ℝ) * CutoffRuleCellularAutomatonDriven.profile |2 * p - 1| (((↑t : ℝ) - (↑(CutoffRuleCellularAutomatonDriven.clock ((h : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1)) x)) : ℝ)) / (2 * (↑m : ℝ)) + 1 / 4) / 8)| ≤ δ"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.rate_cases",
+      "statement": "∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → (∃! i : Fin 4, ![a = 0 ∧ b = 0 ∨ a = 1 ∧ b = 1, a + b = 1, a < 1 ∧ b < 1 ∧ ¬(a = 0 ∧ b = 0) ∧ a + b ≠ 1, a = 1 ∧ 0 < b ∧ b < 1 ∨ b = 1 ∧ 0 < a ∧ a < 1] i) ∧ (a = 0 ∧ b = 0 ∨ a = 1 ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))), ∃ (τ : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), ∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateKernel a b σ x y = if τ x = y then 1 else 0)",
+      "statement_sha256": "713abd0a55d5bc6c66c4c532ed686dae1f6493d8879366784e368bdc163e63e8",
+      "statement_typed": "∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → (∃! i : Fin 4, ![a = 0 ∧ b = 0 ∨ a = 1 ∧ b = 1, a + b = 1, a < 1 ∧ b < 1 ∧ ¬(a = 0 ∧ b = 0) ∧ a + b ≠ 1, a = 1 ∧ 0 < b ∧ b < 1 ∨ b = 1 ∧ 0 < a ∧ a < 1] i) ∧ (a = 0 ∧ b = 0 ∨ a = 1 ∧ b = 1 → ∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))), ∃ (τ : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), ∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateKernel a b σ x y = if (τ : CutoffRuleCellularAutomatonDriven.State (m + 1) → CutoffRuleCellularAutomatonDriven.State (m + 1)) x = y then 1 else 0)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.step_changes_class",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ∀ (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) x y ≠ 0 → CutoffRuleCellularAutomatonDriven.clock y % 2 = (CutoffRuleCellularAutomatonDriven.clock x + 1) % 2",
+      "statement_sha256": "601ac249c6cec9bb2ef1ab94d7fbae4ab2b0943fb4e51518535af9bf13fdaeaa"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → a + b ≠ 1 → ∀ (σ : Equiv.Perm (Fin (m + 1))), CutoffRuleCellularAutomatonDriven.IsDiagonalizable (CutoffRuleCellularAutomatonDriven.complexKernel a b σ) ∧ (∀ μ ∈ spectrum ℂ (CutoffRuleCellularAutomatonDriven.complexKernel a b σ), ∃ j ≤ m, μ ^ (2 * m) = ↑(a + b - 1) ^ j) ∧ (0 < |a + b - 1| → |a + b - 1| < 1 → IsGreatest {r : ℝ | r < 1 ∧ ∃ μ ∈ spectrum ℂ (CutoffRuleCellularAutomatonDriven.complexKernel a b σ), ‖μ‖ = r} (|a + b - 1| ^ (1 / (2 * ↑m))))",
+      "statement_sha256": "c621f3ba131390793a7a4aaccdba38ae9dc89b6f42934b1775fe9ef5f41509a0",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → a + b ≠ 1 → ∀ (σ : Equiv.Perm (Fin (m + 1))), CutoffRuleCellularAutomatonDriven.IsDiagonalizable (CutoffRuleCellularAutomatonDriven.complexKernel a b σ) ∧ (∀ μ ∈ spectrum ℂ (CutoffRuleCellularAutomatonDriven.complexKernel a b σ), ∃ j ≤ m, μ ^ (2 * m) = (↑(a + b - 1) : ℂ) ^ j) ∧ (0 < |a + b - 1| → |a + b - 1| < 1 → IsGreatest {r : ℝ | r < 1 ∧ ∃ μ ∈ spectrum ℂ (CutoffRuleCellularAutomatonDriven.complexKernel a b σ), ‖μ‖ = r} (|a + b - 1| ^ (1 / (2 * (↑m : ℝ)))))"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.transition_formula",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ∀ (t : ℕ) (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), (∀ (J : ℕ), t + CutoffRuleCellularAutomatonDriven.clock y = 2 * J + CutoffRuleCellularAutomatonDriven.clock x → (CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) ^ t) x y = ∏ i : Fin m, (CutoffRuleCellularAutomatonDriven.letterKernel a b ^ ((J + ↑i) / m)) (CutoffRuleCellularAutomatonDriven.word x (CutoffRuleCellularAutomatonDriven.cyclicIndex J i)) (CutoffRuleCellularAutomatonDriven.word y i)) ∧ ((∀ (J : ℕ), t + CutoffRuleCellularAutomatonDriven.clock y ≠ 2 * J + CutoffRuleCellularAutomatonDriven.clock x) → (CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) ^ t) x y = 0)",
+      "statement_sha256": "3c301e3e735fa4c417c6723c5fa71fc548e64aa505949684b8ee955432be756d",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (a b : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ b → b ≤ 1 → ∀ (t : ℕ) (x y : CutoffRuleCellularAutomatonDriven.State (m + 1)), (∀ (J : ℕ), t + CutoffRuleCellularAutomatonDriven.clock y = 2 * J + CutoffRuleCellularAutomatonDriven.clock x → (CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) ^ t) x y = ∏ i : Fin m, (CutoffRuleCellularAutomatonDriven.letterKernel a b ^ ((J + (↑i : ℕ)) / m)) (CutoffRuleCellularAutomatonDriven.word x (CutoffRuleCellularAutomatonDriven.cyclicIndex J i)) (CutoffRuleCellularAutomatonDriven.word y i)) ∧ ((∀ (J : ℕ), t + CutoffRuleCellularAutomatonDriven.clock y ≠ 2 * J + CutoffRuleCellularAutomatonDriven.clock x) → (CutoffRuleCellularAutomatonDriven.rateKernel a b (CutoffRuleCellularAutomatonDriven.baseOrder m) ^ t) x y = 0)"
+    },
+    {
+      "name": "CutoffRuleCellularAutomatonDriven.update_orders_conjugate",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (σ : Equiv.Perm (Fin (m + 1))), ∃ (h : Equiv.Perm (CutoffRuleCellularAutomatonDriven.State (m + 1))), CutoffRuleCellularAutomatonDriven.IsRelabelling σ h",
+      "statement_sha256": "3ad1086c688bbb896b61ac775262db62c66ab6584cbf411888725a88ee2c20d7"
+    }
+  ]
+}

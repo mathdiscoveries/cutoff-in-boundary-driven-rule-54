@@ -1,0 +1,168 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Cutoff in boundary-driven Rule 54",
+  "description": "We study sequential Rule 54 on n≥2 cells with right wall 1. Each sweep updates every cell once in a fixed order. For left boundary rates a,b∈[0,1], we give exact transition probabilities and conjugate every order to a base order by a relabelling independent of the rates. For independent left bits with fixed probability p of 1 (a=b=p, 0<p<1, p≠1/2), the worst total variation distance to uniformity on the occupied parity class first falls to ε or below after n log n/log(1/|2p−1|)+O(n) sweeps for fixed ε∈(0,1). Error functions approximate the distance uniformly over starts and times. At each fixed cutoff window offset the worst distance has a nondegenerate interval of subsequential limits. For a+b≠1 the sweep matrix is diagonalizable over ℂ. For a+b=1 the distance to equilibrium on the occupied class vanishes by 3n−4 sweeps. If also 0<a<1, the largest Jordan block at zero has size 3n−4. The absorbing case with rates 1 and fixed κ∈(0,1) has cutoff at 2n log n/log(1/κ)+O(n). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cutoff-in-boundary-driven-rule-54",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "cutoff phenomenon",
+    "Markov chain mixing times",
+    "cellular automata",
+    "Rule 54",
+    "math.PR",
+    "MSC 2020: 60J10",
+    "MSC 2020: 37B15"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25866485",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/cutoff-in-boundary-driven-rule-54",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1088/0951-7715/22/2/010",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1088/1751-8121/aa85a3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1088/1751-8113/49/18/185003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1088/1751-8121/aadc29",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevE.100.020103",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1088/1742-5468/ac096b",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.25424",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00220-019-03494-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1140/epjst/e2018-00100-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.icts.res.in/sites/default/files/thm2019-2019-11-21-Tomaz-Prosen.pdf",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/jpr.2022.37",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.spa.2018.01.002",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1307/mmj/1030132713",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0304-4149(76)90013-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0304-4149(78)90044-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0304-4149(81)90024-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1073/pnas.93.4.1659",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/mbk/107",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02097234",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1051/ps:1999104",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/rsa.3240010105",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.01597",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/19-AAP1495",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.13570",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.09841",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.17338",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

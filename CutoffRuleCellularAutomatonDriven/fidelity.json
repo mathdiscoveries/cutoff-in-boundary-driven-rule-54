@@ -1,0 +1,1016 @@
+{
+  "schema_version": 2,
+  "discipline": "physics",
+  "sources_sha256": "fb3df96887793d5c3d511a380ceef8dd6be9627c2e7c9ffabb0caca05819f6b6",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 562,
+    "compared_theorems": 24,
+    "supporting": 538,
+    "note": "CutoffRuleCellularAutomatonDriven/Verify.lean runs #print axioms on 562 declarations: the 24 library theorems that prove the statements compared in Challenge.lean and 538 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Some public declarations have no query of their own. Their axioms are seen only where a queried declaration depends on them."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "Let 0 < p < 1 and p ≠ 1/2, with p fixed. For every ε in (0,1) there is a constant C, depending on p and ε only, such that for all n ≥ 2 and every update order the first time t_ε(n) at which d_n(t) ≤ ε satisfies | t_ε(n) − n log n / log(1/|2p−1|) | ≤ C n. Here the right wall is fixed at 1, time t is counted in sweeps, and d_n(t) is the total variation distance, from the worst start, to the uniform law on the parity class occupied at time t.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "lean_statement_sha256": "3139d2135d2334f9fcebe0a42eb2b7c50c779668afe02c8f698047fc12f0d1ec",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.cutoff_right_wall_one_nonvacuous",
+      "justification": "The Lean theorem chooses C after p and ε and before m and σ, so one C serves every n = m + 1 ≥ 2 and every update order. T is the least time with distance at most ε, so its existence is part of the statement. The distance is the largest half-sum of absolute differences between the law after t sweeps and the uniform law on the states whose last cell is that of the start, flipped t times. The right wall is 1 in CutoffRuleCellularAutomatonDriven.rightNbr. The statement does not say that the distance stays at most ε after T, and the quotation does not say it either."
+    },
+    {
+      "id": "C2",
+      "is_main": false,
+      "informal_statement": "(i) For every order π there is a bijection h_π of {0,1}^n with P^π(x,y) = P^{π*}(h_π(x), h_π(y)) for all x, y and all a, b.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.update_orders_conjugate",
+      "lean_statement_sha256": "3ad1086c688bbb896b61ac775262db62c66ab6584cbf411888725a88ee2c20d7",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.update_orders_conjugate_nonvacuous",
+      "justification": "For every m ≥ 1 and every order the theorem gives a permutation of the states with the property CutoffRuleCellularAutomatonDriven.IsRelabelling. That property quantifies over all rates in [0,1], so one bijection serves all rates, as in the quotation."
+    },
+    {
+      "id": "C3",
+      "is_main": false,
+      "informal_statement": "(ii) ρ(x) and w(x) do not depend on the random choices.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.coordinates_deterministic",
+      "lean_statement_sha256": "3f865dc148ff82e724eae057ec685d61fe15a51801c427018da51ebe9a09e427",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.coordinates_deterministic_nonvacuous",
+      "justification": "Independence of the random choices is stated path by path. Every infinite base-order path whose steps have positive probability has the first visit time CutoffRuleCellularAutomatonDriven.rho and the letters CutoffRuleCellularAutomatonDriven.word of its start. The theorem also proves that the visits are infinite in number, so the visit times are genuine. All rates in [0,1] are covered."
+    },
+    {
+      "id": "C4",
+      "is_main": false,
+      "informal_statement": "The map x ↦ (w(x),ρ(x)) is a bijection from {0,1}^n onto the set of pairs (w,ρ) with w ∈ {0,1}^m and 0 ≤ ρ ≤ 1 − w_{m−1} + w_0. Moreover 0 ≤ c(x) ≤ n − 1, and both bounds are attained.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.coordinates_bijective",
+      "lean_statement_sha256": "ec6408dfa83af7e32c5a8d3ebeca455777264a89aa45cc7c3a1e63084f44fdfc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.coordinates_bijective_nonvacuous",
+      "justification": "The bijection onto the exact set of pairs is stated with Set.BijOn. The bound on ρ is written additively in natural numbers, so nothing is truncated. The bound c ≤ m and the attainment of 0 and of m are separate parts. The lower bound 0 holds because c is a natural number."
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "P^t(x,y) = Π_{i=0}^{m−1} K^{r_i}( w(x)_{(J+i) mod m}, w(y)_i ), r_i = ⌊(J+i)/m⌋.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.transition_formula",
+      "lean_statement_sha256": "3c301e3e735fa4c417c6723c5fa71fc548e64aa505949684b8ee955432be756d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.transition_formula_nonvacuous",
+      "justification": "Both cases of Theorem 1(iii) are stated. The equation t + c(y) = 2J + c(x) in natural numbers holds exactly when (t − c(x) + c(y))/2 is the nonnegative integer J. The exponent is the integer quotient of J + i by m. All rates in [0,1] and all t ≥ 0 are covered."
+    },
+    {
+      "id": "C6",
+      "is_main": false,
+      "informal_statement": "If a = b = p, then U_1 is \"x_1 ← x_1 XOR (L OR x_2)\" with Pr[L = 1] = p. So P = (1−p)P_0 + pP_1, where P_L is the permutation matrix of the deterministic sweep with walls x_0 = L, x_{n+1} = 1.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.random_bit_case",
+      "lean_statement_sha256": "708cf239b39542b99d0eefbda8f4d585b15f93679f4a3e5fb868ae16ce7baba5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.random_bit_case_nonvacuous",
+      "justification": "The product of single-cell updates with rates p, p equals (1 − p)P_0 + pP_1, and both deterministic sweeps are proved bijective, so P_0 and P_1 are permutation matrices. The rule for the first cell in the quotation is the update with left bit L in CutoffRuleCellularAutomatonDriven.bitKernel. The theorem proves equality of whole sweeps for every order. It also joins the equilibrium and the distance of the chain with two rates to those of the main claim for p < 1."
+    },
+    {
+      "id": "C7",
+      "is_main": false,
+      "informal_statement": "K = [[a, 1−a], [1−b, b]], with eigenvalues 1 and κ.\n\n> If (a,b) ≠ (1,1), its stationary law ϖ is ϖ_0 = (1−b)/(1−κ), ϖ_1 = (1−a)/(1−κ).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.letter_chain",
+      "lean_statement_sha256": "9a8c648b25c7dd4aac31439716f3ec6942f59dc10721b4a8ba439e2ee63dfc35",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.letter_chain_nonvacuous",
+      "justification": "Both quotations are covered. The entries are those of CutoffRuleCellularAutomatonDriven.letterKernel, the eigenvalues are read from the characteristic polynomial (X − 1)(X − κ), and for (a,b) ≠ (1,1) the vector CutoffRuleCellularAutomatonDriven.letterLaw is nonnegative, has sum 1 and is invariant."
+    },
+    {
+      "id": "C8",
+      "is_main": false,
+      "informal_statement": "For the base order, by (iii), every step moves between them.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.step_changes_class",
+      "lean_statement_sha256": "601ac249c6cec9bb2ef1ab94d7fbae4ab2b0943fb4e51518535af9bf13fdaeaa",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.step_changes_class_nonvacuous",
+      "justification": "If the base-order entry from x to y is not 0, then c(y) and c(x) + 1 have the same parity. This is the change of class, for all rates in [0,1]."
+    },
+    {
+      "id": "C9",
+      "is_main": false,
+      "informal_statement": "If (a,b) ∉ {(0,0),(1,1)}, then ν is a probability measure on E_0 and on E_1, and νP^{π*} = ν.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.equilibrium",
+      "lean_statement_sha256": "d56d8bd3ac3d14a19d9ed0fcebb7a12defd9bb9246461066f5ed02d3b7a9825b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.equilibrium_nonvacuous",
+      "justification": "The theorem gives ν ≥ 0, total mass 1 on each of the two parity classes, and νP = ν for the base order. It excludes exactly (0,0) and (1,1), as the quotation does."
+    },
+    {
+      "id": "C10",
+      "is_main": false,
+      "informal_statement": "For a = b < 1 it equals 2^{−(n−1)} everywhere.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.equilibrium_equal_rates",
+      "lean_statement_sha256": "e5f4095b661f2d4284fb8bc077ff1c4268e5404e4fca2f1bc5d64d96234ef590",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.equilibrium_equal_rates_nonvacuous",
+      "justification": "The value is (1/2)^m with m = n − 1 for every state and every rate 0 ≤ a < 1, a = 0 included."
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "Let n ≥ 2, a, b in [0,1] and (a,b) ≠ (1,1). Then for every update order σ and every bijection h as in update_orders_conjugate, and for every t, the distance d_x(t) in the order σ is d_(h x)(t) in the base order, for all starts x, and the maximum d_n(t) over all starts is that of the base order.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.distance_of_order",
+      "lean_statement_sha256": "98ef719613e9d097dd95a06cdb99c53db58e167c9c7b853b53e36a51bb1043c5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.distance_of_order_nonvacuous",
+      "justification": "Both quotations are covered: the identity for each start, and the equality of the maximum with that of the base order. The theorem holds for every bijection with the property CutoffRuleCellularAutomatonDriven.IsRelabelling, which includes any fixed choice of h_π. By CutoffRuleCellularAutomatonDriven.update_orders_conjugate there is one for each order."
+    },
+    {
+      "id": "C12",
+      "is_main": false,
+      "informal_statement": "(Example: n = 2, a = b = ½, x = 00, t = 1. The distance is 0 for the order (1,2) and ½ for the order (2,1).)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.distance_example",
+      "lean_statement_sha256": "d2ee3d2ba3901c26799b0d1dcfc0c135dd8b5d907b6fab3660a49d31706c4615",
+      "witness_coverage": "inapplicable",
+      "justification": "The identity permutation is the order (1,2) and the exchange of the two cells is the order (2,1). The start is 00 and the time is 1. The values 0 and 1/2 hold for every relabelling. The statement has no variables or hypotheses in front, so no witness is needed."
+    },
+    {
+      "id": "C13",
+      "is_main": false,
+      "informal_statement": "Fix a, b ∈ [0,1) with (a,b) ≠ (0,0) and a + b ≠ 1. So 0 < |κ| < 1. Let every update order be allowed.\n\n> (i) For each ε ∈ (0,1) there is a constant C = C(a,b,ε) such that for all n ≥ 2 the mixing time t_ε(n) = min{t : d_n(t) ≤ ε} satisfies\n\n> | t_ε(n) − (n log n)/log(1/|κ|) | ≤ C n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "lean_statement_sha256": "b3ad13d1e8e9dbdbccf1648df483b3d79f2561459a8800540beaca2ab1649a3e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.cutoff_two_rates_nonvacuous",
+      "justification": "The theorem proves 0 < |κ| < 1 and then the bound, with C chosen after a, b and ε and before m, the order and the relabelling. T is a least element, so the minimum in the quotation exists."
+    },
+    {
+      "id": "C14",
+      "is_main": false,
+      "informal_statement": "(Theorem 2(ii)) Let 0 < p < 1, p ≠ 1/2, q = |2p-1| and m = n-1. For every δ > 0 there is M such that |d_n(t) - erf(√(m g(t/(2m) - 1/4)/8))| ≤ δ for all m ≥ M with m ≥ 1, all update orders and all t ≥ 0, where g(y) = q^(2⌊y⌋)(1 - (1-q²){y}).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "lean_statement_sha256": "962441100987204062234424c5abee73b5d792f413f3ab9f1aea72e430e07353",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.random_bit_profile_nonvacuous",
+      "justification": "The limit of the supremum over t is written with δ and M. M is chosen before m, the order and t, so the bound is uniform in t and in the order. The scale is m = n − 1 and the argument of g is t/(2m) − 1/4 in real numbers, which may be negative."
+    },
+    {
+      "id": "C15",
+      "is_main": false,
+      "informal_statement": "The set of limit points of the sequence d_n(t_n(θ)), n → ∞, is exactly the interval\n\n> [ erf(√(q^{θ−1/2}/8)), erf(√(H q^{θ−1/2}/8)) ], H = ((1−q²)/(2ℓ))·exp(2ℓ/(1−q²) − 1) > 1, ℓ = log(1/q).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "lean_statement_sha256": "fcdca37bc3091859177cec5c3f8432fd4d2b3356f832d396de33934a7172b42c",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.random_bit_limit_points_nonvacuous",
+      "justification": "The set of cluster points along m → ∞ equals the closed interval, so both inclusions are proved, and H > 1 is a separate part. The order may be a different one for each length. A negative time is read as 0 by the natural-number floor in CutoffRuleCellularAutomatonDriven.windowTime, as the conditions of the claim say."
+    },
+    {
+      "id": "C16",
+      "is_main": false,
+      "informal_statement": "(i) If a, b ∈ [0,1] and a + b ≠ 1, then P is diagonalizable over ℂ, and every eigenvalue λ satisfies λ^{2(n−1)} = κ^j for some j ∈ {0,…,n−1}. If moreover 0 < |κ| < 1, then the largest modulus below 1 of an eigenvalue of P is exactly |κ|^{1/(2(n−1))}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+      "lean_statement_sha256": "c621f3ba131390793a7a4aaccdba38ae9dc89b6f42934b1775fe9ef5f41509a0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.sweep_diagonalizable_nonvacuous",
+      "justification": "Diagonalizability over ℂ, the equation for every eigenvalue with 0 ≤ j ≤ m, and the modulus are all stated. The modulus is a greatest element, so an eigenvalue attains it. Every update order and every pair of rates with a + b ≠ 1 is covered, (0,0) and (1,1) included."
+    },
+    {
+      "id": "C17",
+      "is_main": false,
+      "informal_statement": "(ii) If a + b = 1, then d_n(t) = 0 for all t ≥ 3n − 4. If moreover 0 < a < 1 (in particular in the random-bit case p = ½), then d_n(3n − 5) > 0, the only nonzero eigenvalues of P are 1 and −1, both simple, and the largest Jordan block of P at the eigenvalue 0 has size exactly 3n − 4.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.balanced_rates",
+      "lean_statement_sha256": "c7f2b821e83bd3d66070d6f85e4577243b652d5e4aa69278ea0dc497829708cb",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.balanced_rates_nonvacuous",
+      "justification": "The distance vanishes for every t ≥ 3n − 4. For 0 < a < 1 the distance at 3n − 5 is positive, every nonzero eigenvalue is 1 or −1, both have multiplicity 1 in the characteristic polynomial, and the longest Jordan chain at 0 has length 3n − 4. As m ≥ 1, the natural-number differences are true differences."
+    },
+    {
+      "id": "C18",
+      "is_main": false,
+      "informal_statement": "Then κ is the other rate, 0 < κ < 1, and ν gives mass 1 to a single state in each of E_0, E_1. For every update order, every n ≥ 2 and every t ≥ 0, with m = n − 1,\n\n> 1 − exp( −m·κ^{t/(2m) + 3/2} ) ≤ d_n(t) ≤ m·κ^{t/(2m) − 3/2}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "lean_statement_sha256": "96be3852c04c6b13176ef4f3dbfe0b7dfba7346ab9da7fa69757ed6b535af08d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.absorbing_rate_bounds_nonvacuous",
+      "justification": "The theorem states a + b − 1 = κ, a single state of mass 1 in each parity class with mass 0 elsewhere in the class, and the two bounds with real exponents for every order, every relabelling and every t ≥ 0."
+    },
+    {
+      "id": "C19",
+      "is_main": false,
+      "informal_statement": "Consequently, for each ε ∈ (0,1) there is C = C(κ,ε) such that for all n ≥ 2\n\n> | t_ε(n) − 2(n log n)/log(1/κ) | ≤ C n, t_ε(n) = min{t : d_n(t) ≤ ε}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "lean_statement_sha256": "adaf78b7e8894f6db1ac281aecec1c6e25ffa2e18411931572c8006d67a19413",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.cutoff_absorbing_rate_nonvacuous",
+      "justification": "C is chosen after κ and ε and before a, b, m, the order and the relabelling, so it serves both choices of the rate that is 1. T is a least element, so the minimum in the quotation exists."
+    },
+    {
+      "id": "C20",
+      "is_main": false,
+      "informal_statement": "Every (a,b) ∈ [0,1]² falls in exactly one of these cases: (a,b) ∈ {(0,0),(1,1)}, where P is a permutation matrix; a + b = 1 […]; a, b < 1 with (a,b) ≠ (0,0) and a + b ≠ 1 […]; exactly one rate equal to 1 and the other in (0,1) […].",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.rate_cases",
+      "lean_statement_sha256": "713abd0a55d5bc6c66c4c532ed686dae1f6493d8879366784e368bdc163e63e8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.rate_cases_nonvacuous",
+      "justification": "Exactly one of the four conditions holds, and in the first case the matrix is that of a permutation of the states, for every n ≥ 2 and every order. The three marks in the quotation stand for text on the other cases. Those statements are CutoffRuleCellularAutomatonDriven.balanced_rates, CutoffRuleCellularAutomatonDriven.cutoff_two_rates, CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds and CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate."
+    },
+    {
+      "id": "C21",
+      "is_main": false,
+      "informal_statement": "Let n ≥ 2 and m = n − 1, let a, b ∈ [0,1] with (a,b) ∉ {(0,0),(1,1)}, and take the base order, so d_x(t) = d_x^{π*}(t). One step of the word process on {0,1}^m drops the first letter u_0 of the word u, moves the other letters one place to the left and draws the new last letter from the row K(u_0,·). Let D_x(J) be the total variation distance between the law of the word process after J steps from the word w(x) and the product law ϖ^m. For a state x and an integer t ≥ 0 let E = {y : c(y) ≡ c(x) + t mod 2} and J(y) = (t − c(x) + c(y))/2 for y ∈ E. For a word W = (W_0,…,W_{m−1}) ∈ {0,1}^m let |W|′ = W_1 + … + W_{m−1}. Then for all states x, all integers t ≥ 0 and all integers J ≥ 0: (U) d_x(t) ≤ D_x(J) + ν{y ∈ E : J(y) < J}; (L) D_x(J) ≤ d_x(t) + ϖ^m{W : 2J + c(x) − |W|′ < t}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.comparison_inequalities",
+      "lean_statement_sha256": "9810264562a9bd2d9c0cf70fb1b16ed4e0956e16f2a014f9a466365aacddbf41",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.comparison_inequalities_nonvacuous",
+      "justification": "Both inequalities are stated for every start, every t and every J in natural numbers. The two conditions on times are rewritten without subtraction. The word process is given by the powers of CutoffRuleCellularAutomatonDriven.wordStep, its one-step matrix, so the inequalities do not hold by definition. The range of the rates is that of the quotation."
+    },
+    {
+      "id": "C22",
+      "is_main": false,
+      "informal_statement": "Let n ≥ 2 and m = n − 1, let a, b ∈ [0,1] with (a,b) ∉ {(0,0),(1,1)}, and take the base order, so d_x(t) = d_x^{π*}(t). One step of the word process on {0,1}^m drops the first letter u_0 of the word u, moves the other letters one place to the left and draws the new last letter from the row K(u_0,·). Let D_x(J) be the total variation distance between the law of the word process after J steps from the word w(x) and the product law ϖ^m. For a state x and an integer t ≥ 0 let J*_x(t) = (t − c(x) + ϖ_1 m)/2, where ϖ_1 = (1−a)/(1−κ) and κ = a + b − 1. Then for all states x, all integers t ≥ 0 and all real h ≥ 1: d_x(t) ≤ D_x(J) + 2e^{−2h²/m} for integers 0 ≤ J ≤ J*_x(t) − h, and d_x(t) ≥ D_x(J) − e^{−2h²/m} for integers J ≥ max(0, J*_x(t) + h).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+      "lean_statement_sha256": "b2dd3e0d4db2caec84979962c21e553f06cc9ed18dc00e4bda93aaa04631317a",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.comparison_exponential_nonvacuous",
+      "justification": "The centre is the real number (t − c(x) + ϖ_1 m)/2, the constants in front of the exponentials are 2 and 1, and h is any real number with h ≥ 1. J is a natural number, so the conditions J ≥ 0 and J ≥ max(0, ·) hold by its type."
+    },
+    {
+      "id": "C23",
+      "is_main": false,
+      "informal_statement": "Let a = b = p with 0 < p < 1 and p ≠ 1/2, with p fixed, and take the base order, so d_x(t) = d_x^{π*}(t). Let q = |2p − 1| and m = n − 1. For real y let g(y) = q^{2⌊y⌋}·(1 − (1−q²){y}), and for real S ≥ 0 let ψ(S) = erf(√(S/8)). For a state x and an integer t ≥ 0 let J*_x(t)/m = (t − c(x))/(2m) + 1/4. Then, as n → ∞, sup_{x,t}|d_x(t) − ψ(m·g(J*_x(t)/m))| → 0, where the supremum is over all states x and all integers t ≥ 0.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "lean_statement_sha256": "0ffb09ccd98131f53bc30cb3134c696a912f497b28b2c0cd88399a00137eb3ea",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.random_bit_profile_nonvacuous",
+      "justification": "For the base order with the identity as relabelling the theorem is the quoted statement. M is chosen before m, the order, the relabelling, the start and the time, so the supremum over x and t is covered. The theorem treats every order as well, which is more than the quotation says."
+    },
+    {
+      "id": "C24",
+      "is_main": false,
+      "informal_statement": "The distance from the worst start, and with it the cutoff, is the same for every update order that is kept fixed from sweep to sweep. From one and the same start the distances for two orders can differ.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_theorem": "CutoffRuleCellularAutomatonDriven.random_bit_orders",
+      "lean_statement_sha256": "116b64fc4557a857c33697060fc8e66bbf134d5fd743d79766343272d8c82b4e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CutoffRuleCellularAutomatonDriven.Sanity.random_bit_orders_nonvacuous",
+      "justification": "The worst-start distance is equal for any two orders at every t, so the time at which it first falls to a given level is equal too. For two cells, the start 00 and one sweep the two distances are |p − 1/2| and 1/2, and |p − 1/2| < 1/2. So they differ for every p in (0,1)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.HasJordanChain",
+      "kind": "nat_truncating_sub",
+      "justification": "The exponent k − 1 truncates at k = 0 only. There both powers are the identity and the conditions v = 0 and v ≠ 0 contradict each other, so the value k = 0 is excluded as it should be."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "kind": "division_operator",
+      "justification": "Real division by 2m with m ≥ 1, and the constants 3/2. The time is cast to ℝ before the division."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "kind": "modulo_operator",
+      "justification": "A parity of natural numbers, with divisor 2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.arrivalLaw",
+      "kind": "modulo_operator",
+      "justification": "A parity of natural numbers, with divisor 2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.balanced_rates",
+      "kind": "nat_truncating_sub",
+      "justification": "The differences 3(m + 1) − 4 and 3(m + 1) − 5 are taken in natural numbers with m ≥ 1, so they are at least 2 and 1 and nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.bitKernel",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "kind": "modulo_operator",
+      "justification": "The parity of the time t."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+      "kind": "division_operator",
+      "justification": "Real division by 2 and by m, with m ≥ 1 assumed."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated. The time t is cast before c(x) is subtracted."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.comparison_inequalities",
+      "kind": "modulo_operator",
+      "justification": "A parity of natural numbers, with divisor 2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.coordinates_bijective",
+      "kind": "nat_truncating_sub",
+      "justification": "The index m − 1 of the last letter is taken under the hypothesis m ≥ 1. The bound on ρ is written as a sum, so no subtraction occurs there."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "kind": "division_operator",
+      "justification": "The divisor is the logarithm of the inverse of a number strictly between 0 and 1, which the hypotheses guarantee, so it is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at n = m + 1 ≥ 2 and at the inverse of a number strictly between 0 and 1, so both values are positive and no convention for a nonpositive argument is used."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "kind": "division_operator",
+      "justification": "The divisor is the logarithm of the inverse of a number strictly between 0 and 1, which the hypotheses guarantee, so it is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at n = m + 1 ≥ 2 and at the inverse of a number strictly between 0 and 1, so both values are positive and no convention for a nonpositive argument is used."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "kind": "division_operator",
+      "justification": "The divisor is the logarithm of the inverse of a number strictly between 0 and 1, which the hypotheses guarantee, so it is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at n = m + 1 ≥ 2 and at the inverse of a number strictly between 0 and 1, so both values are positive and no convention for a nonpositive argument is used."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.cyclicIndex",
+      "kind": "modulo_operator",
+      "justification": "The remainder modulo m is taken with an argument i in Fin m, so m is not 0."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.distance_example",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.equilibrium",
+      "kind": "modulo_operator",
+      "justification": "A parity of natural numbers, with divisor 2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.equilibrium_equal_rates",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.erf",
+      "kind": "division_operator",
+      "justification": "The divisor is √π, which is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.erf",
+      "kind": "junk_value_api",
+      "justification": "The square root is that of π > 0. The integrand is continuous, so the interval integral is the ordinary integral."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.leftNbr",
+      "kind": "nat_truncating_sub",
+      "justification": "The index i − 1 is formed only in the branch where the index of i is not 0."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.letterLaw",
+      "kind": "division_operator",
+      "justification": "The divisor 2 − a − b is 0 in the unit square only at (1,1). Each compared theorem that uses this law, the weights ν or a distance excludes that pair by its hypotheses."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "kind": "division_operator",
+      "justification": "In the compared theorem q = |2p − 1| lies strictly between 0 and 1, so the divisors 2 log(1/q) and 1 − q² are positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "kind": "junk_value_api",
+      "justification": "In the compared theorem 1/q > 1, so the logarithm is the ordinary one and is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "kind": "division_operator",
+      "justification": "Division by the real constants 2 and 8."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "kind": "junk_value_api",
+      "justification": "The square roots are taken of positive numbers, because |2p − 1| > 0 and H > 1."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_orders",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_orders",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "kind": "division_operator",
+      "justification": "Real division by 2m with m ≥ 1, and by the constants 4 and 8. The time is cast to ℝ before the division."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "kind": "junk_value_api",
+      "justification": "The square root is taken of m g/8, which is positive because 0 < |2p − 1| < 1 and m ≥ 1."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "kind": "division_operator",
+      "justification": "Real division by 2m with m ≥ 1, and by the constants 4 and 8."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "kind": "junk_value_api",
+      "justification": "The square root is taken of m g/8, which is positive because 0 < |2p − 1| < 1 and m ≥ 1."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated. The time t is cast before c(h(x)) is subtracted, so the difference may be negative as intended."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.rateStartDist",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.rateStartDist",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.rateWorstDist",
+      "kind": "junk_value_api",
+      "justification": "The supremum is over a finite set of states that is not empty, so it is a maximum."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.siteKernel",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.step_changes_class",
+      "kind": "modulo_operator",
+      "justification": "A parity of natural numbers, with divisor 2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+      "kind": "division_operator",
+      "justification": "The exponent 1/(2m) is a real quotient with m ≥ 1."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.transition_formula",
+      "kind": "division_operator",
+      "justification": "The quotient of J + i by m is the integer part that the source asks for, and m ≥ 1."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "kind": "division_operator",
+      "justification": "In the compared theorem q = |2p − 1| lies strictly between 0 and 1, so the divisor log(1/q) is positive."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "kind": "junk_value_api",
+      "justification": "Lean gives log 0 = 0 at m = 0, where the time is 0. One term does not change the limit points. For m ≥ 1 the logarithm is the ordinary one."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.wordDistance",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.wordDistance",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "kind": "division_operator",
+      "justification": "The division is the real constant 1/2."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "kind": "junk_value_api",
+      "justification": "The supremum is over a finite set of states that is not empty, so it is a maximum."
+    },
+    {
+      "declaration": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in this declaration is between real numbers, so nothing is truncated."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.worstDist",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 4 (total variation distance, and its maximum over starts); our paper, main claim, with the class law as the target",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum over all starts x of half the sum over y of |(t-th power of CutoffRuleCellularAutomatonDriven.bitKernel)(x, y) − CutoffRuleCellularAutomatonDriven.classLaw x t y|. The set of states is finite and not empty, so the supremum is a maximum. The definition assumes nothing about p."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.classLaw",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, main claim and Section 1 (the uniform law on the parity class occupied at time t)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The weight of y is (1/2)^m if the last cell of y is the last cell of x, flipped when t is odd, and 0 otherwise. The row has m + 1 cells."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.State",
+      "discipline": "physics",
+      "canonical_reference": "B. Buča, K. Klobas, T. Prosen, Rule 54: exactly solvable model of nonequilibrium statistical mechanics, J. Stat. Mech. (2021), arXiv:2103.16543 (rows of cells with values 0 and 1); our paper, Section 1 (The chain)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A state of n cells is a function from Fin n to Bool. The definition assumes nothing about n, so n = 0 and n = 1 are allowed."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.bitKernel",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 1 (The chain), Random-bit case",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at (x, y) is p if the sweep with left bit 1 leads from x to y, plus 1 − p if the sweep with left bit 0 does. The definition assumes nothing about p. The theorem CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one assumes 0 < p < 1."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.sweep",
+      "discipline": "physics",
+      "canonical_reference": "Macauley, Mortveit, Cycle Equivalence of Graph Dynamical Systems, arXiv:0802.4412 (local updates composed in the order of a permutation); our paper, Section 1 (The chain)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The updates of the cells σ 0, σ 1, … are applied one after the other, each to the state left by the one before, all with the same left bit L. As σ is a permutation, each cell is updated once."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.update",
+      "discipline": "physics",
+      "canonical_reference": "B. Buča, K. Klobas, T. Prosen, Rule 54: exactly solvable model of nonequilibrium statistical mechanics, J. Stat. Mech. (2021), arXiv:2103.16543 (the local Rule 54 update); our paper, Section 1 (The chain)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Cell i is replaced by its exclusive or with (left neighbour or right neighbour), and all other cells keep their bits. So the cell flips exactly when at least one neighbour is 1."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.rightNbr",
+      "discipline": "physics",
+      "canonical_reference": "B. Buča, K. Klobas, T. Prosen, Rule 54: exactly solvable model of nonequilibrium statistical mechanics, J. Stat. Mech. (2021), arXiv:2103.16543 (the right neighbour in the Rule 54 update); our paper, Section 1 (The chain), where the wall is set to 1",
+      "restrictions": [
+        "the right wall is fixed at 1"
+      ],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "The value right of cell i: the next bit of x if there is one, and true beyond the last cell. So the right wall is the constant 1, and no other wall value can be chosen."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.leftNbr",
+      "discipline": "physics",
+      "canonical_reference": "B. Buča, K. Klobas, T. Prosen, Rule 54: exactly solvable model of nonequilibrium statistical mechanics, J. Stat. Mech. (2021), arXiv:2103.16543 (the left neighbour in the Rule 54 update); our paper, Section 1 (The chain)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value left of cell i: the given bit L if i has index 0, and otherwise the bit of x with index i − 1. The natural-number subtraction is reached only when the index is not 0, so it does not truncate."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.IsRelabelling",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 1(i), the property of h_π",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For all real a and b in [0,1] and all states x and y, the entry of CutoffRuleCellularAutomatonDriven.rateKernel in the order σ at (x, y) equals the entry in the base order at (h x, h y). The rates are quantified inside, so one h has to serve all of them."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.baseOrder",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates), the base order",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The permutation of the m + 1 cells that reverses the order and then rotates it by one place. It takes 0 to 0 and k to m + 1 − k for 1 ≤ k ≤ m, so the cells are listed as 0, m, m − 1, …, 1."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.rateKernel",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 1 (The chain), Sweep",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordered matrix product of CutoffRuleCellularAutomatonDriven.siteKernel over the cells σ 0, σ 1, …, in which the left factor acts first on a start written as a row. The definition assumes nothing about a and b."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.siteKernel",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 1 (The chain), One-site updates",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at (x, y) is CutoffRuleCellularAutomatonDriven.flipRate if y is x with cell i flipped, plus 1 − CutoffRuleCellularAutomatonDriven.flipRate if y = x. The two targets are different states, so at most one term counts. The definition assumes nothing about a and b, so the entries are probabilities only when the rates make them so. The theorem CutoffRuleCellularAutomatonDriven.transition_formula assumes that both lie in [0,1]."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.flipRate",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 1 (The chain), One-site updates",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For the cell with index 0 the value is 1 if the right neighbour is 1, and otherwise b or a according to whether the cell is 1 or 0. For every other cell it is 1 if a neighbour is 1 and 0 if not. The bit false given to CutoffRuleCellularAutomatonDriven.leftNbr is not read there, because the index is not 0. The definition assumes nothing about a and b."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.word",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Letter i, for i in Fin m, is the bit of the first cell along CutoffRuleCellularAutomatonDriven.zeroBitRun from x at the visit with number i. It is defined by this one run. The theorem CutoffRuleCellularAutomatonDriven.coordinates_deterministic proves, for m ≥ 1 and rates in [0,1], that every base-order path from x whose steps have positive probability gives the same letters."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.visitTime",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The i-th time, counted from 0, at which CutoffRuleCellularAutomatonDriven.SecondCellZero holds along the sequence X. If there are not that many such times, the value is 0 by the convention of Nat.nth. The theorem CutoffRuleCellularAutomatonDriven.coordinates_deterministic proves that there are infinitely many on the base-order paths whose steps have positive probability, for m ≥ 1 and rates in [0,1]."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.SecondCellZero",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates), the condition x_2 = 0",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The right neighbour of the cell with index 0 is 0. If m = 0, this neighbour is the wall, whose value is 1, and the condition is false for every x."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.zeroBitRun",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates), with every left bit equal to 0",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The state after t sweeps from x in the base order with left bit 0 in each sweep. Time 0 gives x itself."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.rho",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value of CutoffRuleCellularAutomatonDriven.visitTime with number 0 along CutoffRuleCellularAutomatonDriven.zeroBitRun from x, which is a natural number. It is defined by this one run. The theorem CutoffRuleCellularAutomatonDriven.coordinates_deterministic proves, for m ≥ 1 and rates in [0,1], that every base-order path from x whose steps have positive probability gives the same value."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.clock",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 2 (Coordinates)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The natural number CutoffRuleCellularAutomatonDriven.rho x plus the letters of CutoffRuleCellularAutomatonDriven.word x with index different from 0. The letter with index 0 is left out."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.cyclicIndex",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 1(iii), the index (J + i) mod m",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The remainder of J + i on division by m, as an element of Fin m. The argument i is itself in Fin m, so m is not 0."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.letterKernel",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 1 (the two-state chain); our paper, Section 1 (The chain), Notation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The 2×2 matrix with rows (a, 1 − a) and (1 − b, b), indexed by the bits 0 and 1. The definition assumes nothing about a and b. The theorem CutoffRuleCellularAutomatonDriven.letter_chain proves that it is stochastic for rates in [0,1]."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.rateWorstDist",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 4 (the maximum over starts of the distance); our paper, Section 3 (Statements), Equilibrium and distance",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum of CutoffRuleCellularAutomatonDriven.rateStartDist over all starts x. The set of states is finite and not empty, so it is a maximum. The definition assumes nothing about a, b or h."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.rateStartDist",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 4 (total variation distance); our paper, Section 3 (Statements), Equilibrium and distance, with the equilibrium on the occupied class as the target",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Half the sum over y of |(t-th power of CutoffRuleCellularAutomatonDriven.rateKernel)(x, y) − CutoffRuleCellularAutomatonDriven.arrivalLaw at y|, for the order σ, the bijection h and the start x. The definition does not require h to be a relabelling of σ. The theorem CutoffRuleCellularAutomatonDriven.distance_of_order assumes it."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.arrivalLaw",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 3 (Statements), Equilibrium and distance",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The weight of y is CutoffRuleCellularAutomatonDriven.eqLaw at h y if CutoffRuleCellularAutomatonDriven.clock (h y) and CutoffRuleCellularAutomatonDriven.clock (h x) + t have the same parity, and 0 otherwise. The definition assumes nothing about a, b or h."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.eqLaw",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Section 3 (Statements), Equilibrium and distance, the measure ν",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product over i in Fin m of CutoffRuleCellularAutomatonDriven.letterLaw at the letter i of CutoffRuleCellularAutomatonDriven.word y. The definition assumes nothing about a, b or m. For m = 0 the product is empty and the weight is 1."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.letterLaw",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 1 (the stationary law of the two-state chain); our paper, Section 1 (The chain), Notation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value at 1 is (1 − a)/(1 − (a + b − 1)) and the value at 0 is (1 − b)/(1 − (a + b − 1)). The definition assumes nothing about a and b. If a + b = 2 the denominator is 0 and both values are 0 in Lean. The theorem CutoffRuleCellularAutomatonDriven.letter_chain excludes (1,1) where it calls this a law."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.profile",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 2(ii), the function g",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number q^(2⌊y⌋)(1 − (1 − q²){y}), with an integer exponent that is negative when y is negative. The definition assumes nothing about q. At q = 0 a negative power is 0 in Lean."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.erf",
+      "discipline": "physics",
+      "canonical_reference": "F. W. J. Olver, D. W. Lozier, R. F. Boisvert, C. W. Clark (eds.), NIST Handbook of Mathematical Functions, Cambridge University Press, 2010, Chapter 7; our paper, Section 1 (The chain), Notation",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number 2/√π times the integral of exp(−v²) from 0 to s. The integral is oriented, so a negative s is allowed and gives a negative value."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.oscillation",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 2(iii), the number H",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number ((1 − q²)/(2 log(1/q))) exp(2 log(1/q)/(1 − q²) − 1). The definition assumes nothing about q. Where log(1/q) is 0, for example at q = 1, the first factor is a division by 0 and the value is 0 in Lean. The theorem CutoffRuleCellularAutomatonDriven.random_bit_limit_points puts |2p − 1| for q, with 0 < p < 1 and p ≠ 1/2."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.windowTime",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 2(iii), the time t_n(θ)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The natural-number floor of m log m / log(1/q) + θm, which is 0 when this number is negative. At m = 0 the value is 0. The definition assumes nothing about q. Where log(1/q) is 0, the quotient is 0 in Lean."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.complexKernel",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, Theorem 3, the matrix P over ℂ",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The matrix CutoffRuleCellularAutomatonDriven.rateKernel with each real entry read as a complex number. The definition assumes nothing about a and b."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.IsDiagonalizable",
+      "discipline": "physics",
+      "canonical_reference": "R. A. Horn, C. R. Johnson, Matrix Analysis, Cambridge University Press, Section 1.3; our paper, Theorem 3(i)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "There are an invertible complex matrix S and a diagonal matrix with entries d such that A S = S diag(d). The index type is any finite type, and the scalars are complex."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.LargestJordanBlock",
+      "discipline": "physics",
+      "canonical_reference": "R. A. Horn, C. R. Johnson, Matrix Analysis, Cambridge University Press, Chapter 3 (Jordan canonical form); our paper, Theorem 3(ii)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number k is the greatest element of the set of all j for which CutoffRuleCellularAutomatonDriven.HasJordanChain A μ j holds. So a chain of length k exists and none is longer."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.HasJordanChain",
+      "discipline": "physics",
+      "canonical_reference": "R. A. Horn, C. R. Johnson, Matrix Analysis, Cambridge University Press, Chapter 3 (Jordan canonical form); our paper, Theorem 3(ii)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "There is a vector v with (A − μ)^k v = 0 and (A − μ)^(k − 1) v ≠ 0. The exponent k − 1 is a natural-number difference, so at k = 0 both powers are the identity, the two conditions contradict each other, and the property is false."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.wordLaw",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 12 (products of chains and of their stationary laws); our paper, the section of the proofs on the comparison with independent bits",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product over the positions i of CutoffRuleCellularAutomatonDriven.letterLaw at the letter w_i. The definition assumes nothing about a and b."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.tailSum",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, the section of the proofs on the word process and the clock, the number |W|′",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of the letters of w with index different from 0, as a natural number."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.wordDistance",
+      "discipline": "physics",
+      "canonical_reference": "D. A. Levin, Y. Peres, E. L. Wilmer, Markov Chains and Mixing Times, American Mathematical Society, 2009, Chapter 4 (total variation distance); our paper, the section of the proofs on the comparison with independent bits, D_x(J)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Half the sum over all words w of |(J-th power of CutoffRuleCellularAutomatonDriven.wordStep)(u, w) − CutoffRuleCellularAutomatonDriven.wordLaw at w|, for the start word u. The definition assumes nothing about a and b."
+    },
+    {
+      "decl": "CutoffRuleCellularAutomatonDriven.wordStep",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work: our paper, the section of the proofs on the word process and the clock",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at (u, w) is the product over the positions i. A position with i + 1 < m gives 1 if w_i = u_(i+1) and 0 if not, and the last position gives CutoffRuleCellularAutomatonDriven.letterKernel at (u_0, w_i). For m = 0 the product is empty and the entry is 1."
+    }
+  ]
+}

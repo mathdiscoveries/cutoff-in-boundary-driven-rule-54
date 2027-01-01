@@ -1,0 +1,62 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "f56c1822b1670d6859ee438470b47314f551efe5d4149b4265c11cac089ee306",
+      "source_lines": 10,
+      "reader_sha256": "52fabeb767adfbea141da016be5132dfb88afcd554bcc01fc2a916c72c0d6009",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CutoffRuleCellularAutomatonDriven/fidelity-packet-record.json",
+      "source_sha256": "2a84e68ec638b1d80438ce43e8b01a01ff1657618ad88695180da34f95efea76",
+      "source_lines": 407,
+      "reader_sha256": "220f680ce1e2e8eb3c3ea669821751eeeaa91e5cdfec30af211a2e8275097feb",
+      "reader_lines": 402,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CutoffRuleCellularAutomatonDriven/fidelity.json",
+      "source_sha256": "a1c135de9285c0eff7dec6495e701c6214e8d56902df2d772b08491757fb050e",
+      "source_lines": 1087,
+      "reader_sha256": "ad962b3e028785f71e9ac3c77a0fd9730d9ecda78a3d98dc1aedebe8307b9ae8",
+      "reader_lines": 1016,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "CutoffRuleCellularAutomatonDriven/receipt.json",
+      "source_sha256": "1e25d18fe8b3b070615cb0ca3580b0c10486f5b627cc0089ff3d230543447ca1",
+      "source_lines": 6608,
+      "reader_sha256": "4329857d53d8df956990f20cedbfec9db8e34e9c95338a848008528184181b96",
+      "reader_lines": 5932,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "fbbb85107e53be6fb3b35418f23d6ccc24211c6fc8b2fa7230d4330a73876fb6",
+      "source_lines": 92,
+      "reader_sha256": "2a82431f52ea77997caf37a5d13d3bb3fbaba3fe20187854624702d03b36cfc5",
+      "reader_lines": 94,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "5d5c3a53b6a35843974b5630ee4fb7324771129db0b44dadb99ee7fbf426a8a8",
+      "source_lines": 370,
+      "reader_sha256": "89bfce54f1d007002730eeb25f1f73d0fc7218bf794ebe766a76a913d522a0c4",
+      "reader_lines": 368,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "41b0684db91f2628aff6d5f95cdddf367de3afffb100dfd333d91c85450506cf",
+      "source_lines": 85,
+      "reader_sha256": "6767a0e183f3b5d6ee532e824aadd7e63199f2a851ee92be39d3c450bc787811",
+      "reader_lines": 87,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

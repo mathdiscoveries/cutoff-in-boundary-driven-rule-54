@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CutoffRuleCellularAutomatonDriven.cutoff_right_wall_one",
+    "CutoffRuleCellularAutomatonDriven.update_orders_conjugate",
+    "CutoffRuleCellularAutomatonDriven.coordinates_deterministic",
+    "CutoffRuleCellularAutomatonDriven.coordinates_bijective",
+    "CutoffRuleCellularAutomatonDriven.transition_formula",
+    "CutoffRuleCellularAutomatonDriven.random_bit_case",
+    "CutoffRuleCellularAutomatonDriven.letter_chain",
+    "CutoffRuleCellularAutomatonDriven.step_changes_class",
+    "CutoffRuleCellularAutomatonDriven.equilibrium",
+    "CutoffRuleCellularAutomatonDriven.equilibrium_equal_rates",
+    "CutoffRuleCellularAutomatonDriven.distance_of_order",
+    "CutoffRuleCellularAutomatonDriven.distance_example",
+    "CutoffRuleCellularAutomatonDriven.cutoff_two_rates",
+    "CutoffRuleCellularAutomatonDriven.random_bit_profile",
+    "CutoffRuleCellularAutomatonDriven.random_bit_limit_points",
+    "CutoffRuleCellularAutomatonDriven.sweep_diagonalizable",
+    "CutoffRuleCellularAutomatonDriven.balanced_rates",
+    "CutoffRuleCellularAutomatonDriven.absorbing_rate_bounds",
+    "CutoffRuleCellularAutomatonDriven.cutoff_absorbing_rate",
+    "CutoffRuleCellularAutomatonDriven.rate_cases",
+    "CutoffRuleCellularAutomatonDriven.comparison_inequalities",
+    "CutoffRuleCellularAutomatonDriven.comparison_exponential",
+    "CutoffRuleCellularAutomatonDriven.random_bit_profile_every_start",
+    "CutoffRuleCellularAutomatonDriven.random_bit_orders"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

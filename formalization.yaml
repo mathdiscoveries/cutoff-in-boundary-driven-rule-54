@@ -1,0 +1,368 @@
+version: v0.4
+project:
+  name: "Cutoff in boundary-driven Rule 54"
+  description: 'We study sequential Rule 54 on n≥2 cells with right wall 1. Each sweep updates every cell once in a fixed order. For left boundary rates a,b∈[0,1], we give exact transition probabilities and conjugate every order to a base order by a relabelling independent of the rates. For independent left bits with fixed probability p of 1 (a=b=p, 0<p<1, p≠1/2), the worst total variation distance to uniformity on the occupied parity class first falls to ε or below after n log n/log(1/|2p−1|)+O(n) sweeps for fixed ε∈(0,1). Error functions approximate the distance uniformly over starts and times. At each fixed cutoff window offset the worst distance has a nondegenerate interval of subsequential limits. For a+b≠1 the sweep matrix is diagonalizable over ℂ. For a+b=1 the distance to equilibrium on the occupied class vanishes by 3n−4 sweeps. If also 0<a<1, the largest Jordan block at zero has size 3n−4. The absorbing case with rates 1 and fixed κ∈(0,1) has cutoff at 2n log n/log(1/κ)+O(n). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cutoff-in-boundary-driven-rule-54'
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - math.PR
+  - math.DS
+  msc2020:
+  - 60J10
+  - 37B15
+  - 82C20
+sources:
+- title: "Cutoff in boundary-driven Rule 54"
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25866485"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25866485"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "Companion page of the result. The 24 compared theorems state its main claim, its Theorems 1 to 4, the statements between them, the comparison step in the proof of Theorem 2, the profile from every start and, for random bits, which distances depend on the update order. The numbers of Theorems 1 to 4 are those of this package. The paper states their parts separately and numbers them differently. Companion page: https://mathdiscoveries.org/results/cutoff-in-boundary-driven-rule-54."
+- title: Cycle Equivalence of Graph Dynamical Systems
+  authors:
+  - Matthew Macauley
+  - Henning S. Mortveit
+  id: https://arxiv.org/abs/0802.4412
+  type: paper
+  location: arXiv:0802.4412; Nonlinearity 22 (2009), 421-436, doi:10.1088/0951-7715/22/2/010
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: 'Proposition 5.4: if the dependency graph is a forest, then all orders of the same local updates give cycle equivalent maps. The theorem update_orders_conjugate uses the same two moves, exchanging updates of cells that are not neighbours and moving a block from one end of the order to the other, for a chain whose first cell is random. It gives one bijection of the states for all rates in [0,1]. The paper also has doi:10.1088/0951-7715/22/2/010.'
+- title: Exact matrix product decay modes of a boundary driven cellular automaton
+  authors:
+  - Tomaž Prosen
+  - Berislav Buča
+  id: https://arxiv.org/abs/1705.06645
+  type: paper
+  location: arXiv:1705.06645; Journal of Physics A 50 (2017), 395002, doi:10.1088/1751-8121/aa85a3
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: We adapt the leading-mode equations of Prosen and Buča for a spectral comparison in the written account. For even n at least 4 and random bits, the chain here is an extreme case of the conditional driving on n + 2 sites, whose two end sites play the part of the outer bits. For 0 < |2p-1| < 1, putting the rates 1-p, 1-p, 0, 0 formally into the equations for the leading modes gives the largest eigenvalue modulus below 1 that sweep_diagonalizable states. This does not show that the eigenvectors constructed there remain valid at these rates. The Lean proof is a different one, from the exact transition probabilities, and covers every n at least 2 and all rates a, b in [0,1] with 0 < |a+b-1| < 1. The paper also conjectures the complete spectrum, which is not used here. It also has doi:10.1088/1751-8121/aa85a3.
+- title: Integrability of a deterministic cellular automaton driven by stochastic boundaries
+  authors:
+  - Tomaž Prosen
+  - Carlos Mejía-Monasterio
+  id: https://arxiv.org/abs/1512.01385
+  type: paper
+  location: arXiv:1512.01385; Journal of Physics A 49 (2016), 185003, doi:10.1088/1751-8113/49/18/185003
+  relationship: background
+  author_endorsement: not-contacted
+  note: Introduces the Rule 54 chain with stochastic boundaries and describes its stationary state for even length and boundary rates strictly between 0 and 1. The right wall 1 of this package is not such a boundary. It also has doi:10.1088/1751-8113/49/18/185003.
+- title: Two extensions of exact non-equilibrium steady states of a boundary driven cellular automaton
+  authors:
+  - Atsuo Inoue
+  - Shinji Takesue
+  id: https://arxiv.org/abs/1806.07099
+  type: paper
+  location: arXiv:1806.07099; Journal of Physics A 51 (2018), 425001, doi:10.1088/1751-8121/aadc29
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Gives exact stationary states for further families of stochastic boundaries. For even n and random bits the chain of this package is an extreme case of its first model, with alpha = beta = gamma = delta = 0, zeta = 1 - p and eta = 0. The stationary solution given for arbitrary ζ and η assumes condition (48), which fails at these values. It also has doi:10.1088/1751-8121/aadc29.'
+- title: Exact large deviation statistics and trajectory phase transition of a deterministic boundary driven cellular automaton
+  authors:
+  - Berislav Buča
+  - Juan P. Garrahan
+  - Tomaž Prosen
+  - Matthieu Vanicat
+  id: https://arxiv.org/abs/1901.00845
+  type: paper
+  location: arXiv:1901.00845; Physical Review E 100 (2019), 020103, doi:10.1103/PhysRevE.100.020103
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies the statistics of trajectories through the largest eigenvalue of a tilted operator, a neighbouring question about the boundary-driven chain. It also has doi:10.1103/PhysRevE.100.020103.
+- title: 'Rule 54: Exactly solvable model of nonequilibrium statistical mechanics'
+  authors:
+  - Berislav Buča
+  - Katja Klobas
+  - Tomaž Prosen
+  id: https://arxiv.org/abs/2103.16543
+  type: paper
+  location: arXiv:2103.16543; Journal of Statistical Mechanics (2021), 074001, doi:10.1088/1742-5468/ac096b
+  relationship: background
+  author_endorsement: not-contacted
+  note: A review of exact results for Rule 54, with stationary states and decay modes of the boundary-driven chain. It also has doi:10.1088/1742-5468/ac096b.
+- title: On the integrability structure of the deformed rule-54 reversible cellular automaton
+  authors:
+  - Chiara Paletta
+  - Tomaž Prosen
+  id: https://arxiv.org/abs/2603.25424
+  type: paper
+  location: arXiv:2603.25424
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies transfer matrices and stationary states for a deformed Rule 54 with stochastic boundaries, a neighbouring question.
+- title: Time-dependent matrix product ansatz for interacting reversible dynamics
+  authors:
+  - Katja Klobas
+  - Marko Medenjak
+  - Tomaž Prosen
+  - Matthieu Vanicat
+  id: https://arxiv.org/abs/1807.05000
+  type: paper
+  location: arXiv:1807.05000; Communications in Mathematical Physics 371 (2019), 651-688, doi:10.1007/s00220-019-03494-5
+  relationship: background
+  author_endorsement: not-contacted
+  note: Gives the time evolution of local observables of the Rule 54 bulk dynamics in matrix product form, a neighbouring question. It also has doi:10.1007/s00220-019-03494-5.
+- title: Strongly correlated non-equilibrium steady states with currents – quantum and classical picture
+  authors:
+  - Berislav Buča
+  - Tomaž Prosen
+  id: https://arxiv.org/abs/1710.08319
+  type: paper
+  location: arXiv:1710.08319; European Physical Journal Special Topics 227 (2018), 421-444, doi:10.1140/epjst/e2018-00100-9
+  relationship: background
+  author_endorsement: not-contacted
+  note: Discusses steady states of boundary-driven systems, among them the Rule 54 chain. It also has doi:10.1140/epjst/e2018-00100-9.
+- title: 'The Rule 54: Exactly solvable deterministic interacting model of transport'
+  authors:
+  - Tomaž Prosen
+  id: https://www.icts.res.in/sites/default/files/thm2019-2019-11-21-Tomaz-Prosen.pdf
+  type: other
+  location: Slides of a talk at ICTS, 21 November 2019
+  relationship: background
+  author_endorsement: not-contacted
+  note: A talk on Rule 54 as a solvable model of transport.
+- title: Fast mixing of a randomized shift-register Markov chain
+  authors:
+  - David A. Levin
+  - Chandan Tankala
+  id: https://arxiv.org/abs/2109.05387
+  type: paper
+  location: arXiv:2109.05387; Journal of Applied Probability 60 (2023), 253-266, doi:10.1017/jpr.2022.37
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies the mixing time of a randomized shift register, a neighbouring question about another chain. It also has doi:10.1017/jpr.2022.37.
+- title: Cutoffs for product chains
+  authors:
+  - Guan-Yu Chen
+  - Takashi Kumagai
+  id: https://arxiv.org/abs/1701.06665
+  type: paper
+  location: arXiv:1701.06665; Stochastic Processes and their Applications 128 (2018), 3840-3879, doi:10.1016/j.spa.2018.01.002
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies cutoff for products of independent chains, among them two-state chains. No result of the paper is used. It also has doi:10.1016/j.spa.2018.01.002.
+- title: Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques
+  authors:
+  - Persi Diaconis
+  - Arun Ram
+  id: https://arxiv.org/abs/math/0401318
+  type: paper
+  location: arXiv:math/0401318; Michigan Mathematical Journal 48 (2000), 157-190, doi:10.1307/mmj/1030132713
+  relationship: background
+  author_endorsement: not-contacted
+  note: Studies the convergence of systematic scans on the hypercube, a neighbouring question. It also has doi:10.1307/mmj/1030132713.
+- title: On the class of Markov chains with finite convergence time
+  authors:
+  - Eduardo J. Subelman
+  id: https://doi.org/10.1016/0304-4149(76)90013-2
+  type: paper
+  location: Stochastic Processes and their Applications 4 (1976), 253-259, doi:10.1016/0304-4149(76)90013-2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Characterizes finite ergodic chains that reach their stationary law after finitely many steps. This gives context for balanced_rates, where the row reaches equilibrium after at most 3n-4 sweeps. We have read only its abstract. No result of the paper is used.
+- title: Markov Chains with finite convergence time
+  authors:
+  - Israel Brosh
+  - Yigal Gerchak
+  id: https://doi.org/10.1016/0304-4149(78)90044-3
+  type: paper
+  location: Stochastic Processes and their Applications 7 (1978), 247-253, doi:10.1016/0304-4149(78)90044-3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Relates the time after which the stationary law is reached to the minimal polynomial of the transition matrix. This gives context for balanced_rates. We have read only its abstract. No result of the paper is used.
+- title: Ergodic Markov chains with finite convergence time
+  authors:
+  - Bo Lindqvist
+  id: https://doi.org/10.1016/0304-4149(81)90024-7
+  type: paper
+  location: Stochastic Processes and their Applications 11 (1981), 91-99, doi:10.1016/0304-4149(81)90024-7
+  relationship: background
+  author_endorsement: not-contacted
+  note: Gives a condition for a finite ergodic chain, irreducible or not, to reach its stationary law after finitely many steps. This gives context for balanced_rates. We have read only its abstract. No result of the paper is used.
+- title: 'The cutoff phenomenon in finite Markov chains'
+  authors:
+  - Persi Diaconis
+  id: https://doi.org/10.1073/pnas.93.4.1659
+  type: paper
+  location: 'Proceedings of the National Academy of Sciences 93 (1996), 1659-1664, doi:10.1073/pnas.93.4.1659'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Describes the cutoff phenomenon, the notion that this package proves for the Rule 54 row. Cited from its bibliographic record. No result of the paper is used.'
+- title: 'Markov Chains and Mixing Times, second edition'
+  authors:
+  - David A. Levin
+  - Yuval Peres
+  id: https://doi.org/10.1090/mbk/107
+  type: other
+  location: 'American Mathematical Society, 2017, doi:10.1090/mbk/107'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Second edition, with contributions by Elizabeth L. Wilmer. Section 4.1 gives the definition of total variation distance used in worstDist, rateStartDist and wordDistance. No result of the book is assumed.'
+- title: 'On two integrable cellular automata'
+  authors:
+  - Alexander Bobenko
+  - Martin Bordemann
+  - Charlie Gunn
+  - Ulrich Pinkall
+  id: https://doi.org/10.1007/BF02097234
+  type: paper
+  location: 'Communications in Mathematical Physics 158 (1993), 127-134, doi:10.1007/BF02097234'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Source of the reversible Rule 54 automaton, as credited by Prosen and Mejía-Monasterio. Cited from its bibliographic record. No result of the paper is used.'
+- title: 'Cutoff for samples of Markov chains'
+  authors:
+  - Bernard Ycart
+  id: https://doi.org/10.1051/ps:1999104
+  type: paper
+  location: 'ESAIM: Probability and Statistics 3 (1999), 89-106, doi:10.1051/ps:1999104'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Proves cutoff for parallel independent copies of a finite irreducible aperiodic reversible chain with 0<α<1 when the common start has nonzero projection on the modes of modulus α. No result of the paper is used.'
+- title: 'Asymptotic analysis of a random walk on a hypercube with many dimensions'
+  authors:
+  - Persi Diaconis
+  - Ronald L. Graham
+  - John A. Morrison
+  id: https://doi.org/10.1002/rsa.3240010105
+  type: paper
+  location: 'Random Structures and Algorithms, volume 1 (1990), 51-72, doi:10.1002/rsa.3240010105'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Studies the random walk on the cube. Cited from its bibliographic record. No result of the paper is used.'
+- title: 'Cutoff and a Gaussian-shift profile for the Rudvalis shuffle'
+  authors:
+  - Yunjiang Jiang
+  id: https://arxiv.org/abs/2611.01597
+  type: paper
+  location: 'arXiv:2611.01597'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Finds cutoff and an error function as limiting profile for a card shuffle, a neighbouring question. No result of the paper is used.'
+- title: 'Cutoff for the cyclic adjacent transposition shuffle'
+  authors:
+  - Danny Nam
+  - Evita Nestoridi
+  id: https://arxiv.org/abs/1805.10508
+  type: paper
+  location: 'arXiv:1805.10508; Annals of Applied Probability 29 (2019), 3861-3892, doi:10.1214/19-AAP1495'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Proves cutoff for a systematic scan version of the adjacent transposition shuffle. We have read only its abstract. No result of the paper is used. It also has doi:10.1214/19-AAP1495.'
+- title: 'Cutoff for q-deformed classical card shuffles in the type A Iwahori-Hecke algebra'
+  authors:
+  - Samira Arfaee
+  - Bryan Wong
+  id: https://arxiv.org/abs/2609.13570
+  type: paper
+  location: 'arXiv:2609.13570'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Reports total variation and ℓ² cutoff for three card shuffles, including the short systematic scan, for fixed q>1. We have read only its abstract. No result of the paper is used.'
+- title: 'Mixing and cutoff for the systematic scan dynamics of the mean-field ferromagnetic Potts model'
+  authors:
+  - Antonio Blanca
+  - Md Tahmidur Rafid
+  id: https://arxiv.org/abs/2607.09841
+  type: paper
+  location: 'arXiv:2607.09841'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Treats the mixing time of a systematic scan with a random update at every vertex. We have read only its abstract. No result of the paper is used.'
+- title: 'Gaussian limit profiles for cut-and-paste processes'
+  authors:
+  - Ivan Z. Feng
+  - J. E. Paguyo
+  id: https://arxiv.org/abs/2612.17338
+  type: paper
+  location: 'arXiv:2612.17338'
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Reports a Gaussian total variation limit profile for the cut-and-paste process under a mild hypothesis. We have read only its abstract. No result of the paper is used.'
+related_formalizations: []
+status:
+  scope: All 24 theorems of Challenge.lean are proved in the library, under the same names. None has a cited result as a hypothesis. CutoffRuleCellularAutomatonDriven/Verify.lean prints the axioms of each declaration explicitly listed there. The placeholders in Challenge.lean are for the comparison only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI systems
+    tool_setup: Lean 4 and Mathlib with cloud builds and Lean kernel checking.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: cloud build machine
+    prompting_notes: State every claim of the result in Lean, then prove it.
+  spend_usd: not tracked
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: Cells are numbered from 0, and a row has n = m+1 cells with m ≥ 1. For random bits the parity class is read off the last cell, which flips in every sweep because the right wall is 1; random_bit_case proves for p < 1 that this agrees with the class given by the number c(x). The coordinates ρ and w are read off along the run in the base order in which all left bits are 0; coordinates_deterministic proves, for rates in [0,1], that every infinite path in the base order from the same start whose steps have positive probability gives the same values. The largest distance over all starts is a supremum over a finite set. The size of the largest Jordan block is the greatest length of a Jordan chain. The time ⌊m log m/ℓ + θm⌋ is rounded to a natural number, so a negative value becomes 0.
+review:
+  status: unchecked
+  reviewers: []
+  notes: No human mathematician has yet refereed the proof.
+alignment:
+  namespace: CutoffRuleCellularAutomatonDriven
+  theorems:
+  - name: cutoff_right_wall_one
+    informal: (Main claim) Let 0 < p < 1 and p ≠ 1/2, with right wall 1. For every ε in (0,1) there is a constant C, depending on p and ε only, such that for every n ≥ 2 and every update order there is a first time T, counted in sweeps, at which the largest total variation distance, over all starts, to the uniform law on the parity class occupied at that time is at most ε, and |T - n log n / log(1/|2p-1|)| ≤ C n.
+  - name: update_orders_conjugate
+    informal: (Theorem 1(i)) For every update order of n ≥ 2 cells one bijection h of the states satisfies P^σ(x,y) = P(h x, h y) for all states x, y and all rates a, b in [0,1], where P is the matrix of the base order 1, n, n-1, ..., 2.
+  - name: coordinates_deterministic
+    informal: (Theorem 1(ii), first sentence) Let n ≥ 2, m = n-1 and a, b in [0,1]. On every infinite path of the chain in the base order whose steps have positive probability, the second cell is 0 infinitely often, the first such time is ρ of the start, and the first cell at the first m such times shows the word w of the start.
+  - name: coordinates_bijective
+    informal: (Theorem 1(ii)) For n ≥ 2 and m = n-1 the map x ↦ (w(x), ρ(x)) is a bijection from the states onto the pairs of a word of m bits and a natural number ρ ≤ 1 - w_{m-1} + w_0. The number c(x) is at most m, and the values 0 and m both occur.
+  - name: transition_formula
+    informal: (Theorem 1(iii)) Let n ≥ 2, m = n-1, a, b in [0,1], let P be the matrix of the base order, and let K be the 2 by 2 matrix with rows (a, 1-a), (1-b, b). For all t ≥ 0 and all states x, y, if J = (t - c(x) + c(y))/2 is a nonnegative integer, then P^t(x,y) is the product over 0 ≤ i < m of the entries of K^⌊(J+i)/m⌋ at (w(x)_{(J+i) mod m}, w(y)_i). Otherwise P^t(x,y) = 0.
+  - name: random_bit_case
+    informal: Let n ≥ 2, 0 ≤ p ≤ 1, and take any update order. The chain with rates a = b = p is the chain driven by random bits, and the sweeps with left bit 0 and with left bit 1 are bijections of the states. If p < 1, then for every bijection h as in update_orders_conjugate the equilibrium law on the occupied class is the uniform law on the states whose last cell is that of the start, flipped t times, and the two definitions of d_n(t) agree.
+  - name: letter_chain
+    informal: For a, b in [0,1] the 2 by 2 matrix K with rows (a, 1-a), (1-b, b) is stochastic with characteristic polynomial (X-1)(X-κ), κ = a+b-1. If (a,b) ≠ (1,1), then ϖ = ((1-b)/(1-κ), (1-a)/(1-κ)) is a probability law with ϖK = ϖ.
+  - name: step_changes_class
+    informal: Let n ≥ 2 and a, b in [0,1]. If a step from x to y in the base order does not have probability 0, then c(x) and c(y) have different parity.
+  - name: equilibrium
+    informal: Let n ≥ 2, a, b in [0,1] and (a,b) not (0,0) or (1,1). Then ν, the product of the weights ϖ over the letters of the word, is a probability law on the states with c even and on the states with c odd, and νP = ν for the base order.
+  - name: equilibrium_equal_rates
+    informal: If n ≥ 2 and a = b with 0 ≤ a < 1, then ν(y) = 2^(-(n-1)) for every state y.
+  - name: distance_of_order
+    informal: Let n ≥ 2, a, b in [0,1] and (a,b) ≠ (1,1). Then for every update order σ and every bijection h as in update_orders_conjugate, and for every t, the distance d_x(t) in the order σ is d_(h x)(t) in the base order, for all starts x, and the maximum d_n(t) over all starts is that of the base order.
+  - name: distance_example
+    informal: For n = 2, a = b = 1/2, the start 00 and one sweep, the distance is 0 in the order (1,2) and 1/2 in the order (2,1), for every bijection h as in update_orders_conjugate.
+  - name: cutoff_two_rates
+    informal: (Theorem 2(i)) Let a, b in [0,1), (a,b) ≠ (0,0), a+b ≠ 1 and κ = a+b-1. Then 0 < |κ| < 1. For every ε in (0,1) there is a constant C, depending on a, b and ε only, such that for every n ≥ 2, for every update order σ and every bijection h as in update_orders_conjugate, the first time T with d_n(T) ≤ ε exists and |T - n log n / log(1/|κ|)| ≤ C n.
+  - name: random_bit_profile
+    informal: (Theorem 2(ii)) Let 0 < p < 1, p ≠ 1/2, q = |2p-1| and m = n-1. For every δ > 0 there is M such that |d_n(t) - erf(√(m g(t/(2m) - 1/4)/8))| ≤ δ for all m ≥ M with m ≥ 1, all update orders and all t ≥ 0, where g(y) = q^(2⌊y⌋)(1 - (1-q²){y}).
+  - name: random_bit_limit_points
+    informal: (Theorem 2(iii)) Let 0 < p < 1, p ≠ 1/2, q = |2p-1|, m = n-1 and θ real, and choose any update order for each n. With ℓ = log(1/q) and H = ((1-q²)/(2ℓ)) exp(2ℓ/(1-q²) - 1), the set of limit points of d_n(⌊m log m/ℓ + θm⌋) as n → ∞ is the interval from erf(√(q^(θ-1/2)/8)) to erf(√(H q^(θ-1/2)/8)), and H > 1. Negative times are read as 0.
+  - name: sweep_diagonalizable
+    informal: (Theorem 3(i)) Let n ≥ 2, a, b in [0,1], a+b ≠ 1 and κ = a+b-1. For every update order the transition matrix P of one sweep is diagonalizable over the complex numbers, and each eigenvalue μ satisfies μ^(2(n-1)) = κ^j for some j in {0,...,n-1}. If also 0 < |κ| < 1, then the largest modulus below 1 of an eigenvalue is |κ|^(1/(2(n-1))).
+  - name: balanced_rates
+    informal: (Theorem 3(ii)) Let n ≥ 2, a, b in [0,1] and a+b = 1. Then for every update order σ and every bijection h as in update_orders_conjugate, d_n(t) = 0 for all t ≥ 3n-4. If also 0 < a < 1, then d_n(3n-5) > 0, the only nonzero eigenvalues of the transition matrix P of one sweep are 1 and -1, both are simple roots of its characteristic polynomial, and its largest Jordan block at 0 has size 3n-4.
+  - name: absorbing_rate_bounds
+    informal: (Theorem 4) Let one of a, b be 1 and the other one κ with 0 < κ < 1, let n ≥ 2 and m = n-1. Then a+b-1 = κ, and ν gives mass 1 to a single state in each parity class. Also, for every update order σ and every bijection h as in update_orders_conjugate, and for every t ≥ 0, 1 - exp(-m κ^(t/(2m)+3/2)) ≤ d_n(t) ≤ m κ^(t/(2m)-3/2).
+  - name: cutoff_absorbing_rate
+    informal: (Theorem 4) Let 0 < κ < 1 and 0 < ε < 1. There is a constant C, depending on κ and ε only, such that if one of a, b is 1 and the other one is κ, then for every n ≥ 2, for every update order σ and every bijection h as in update_orders_conjugate, the first time T with d_n(T) ≤ ε exists and |T - 2 n log n / log(1/κ)| ≤ C n.
+  - name: rate_cases
+    informal: '(All rates) For a, b in [0,1] exactly one of these holds: both rates are 0 or both are 1; a+b = 1; both rates are below 1, not both are 0, and a+b ≠ 1; exactly one rate is 1 and the other one lies in (0,1). In the first case the transition matrix of one sweep is a permutation matrix for every n ≥ 2 and every update order.'
+  - name: comparison_inequalities
+    informal: '(Comparison step in the proof of Theorem 2) Let n ≥ 2, m = n-1, a, b in [0,1] and (a,b) not (0,0) or (1,1), and take the base order. Let D_x(J) be the total variation distance between the law of the word process after J steps from the word w(x) and the product law ϖ^m. Then for every start x and all natural numbers t and J, d_x(t) ≤ D_x(J) + ν{y in the class occupied at time t : (t - c(x) + c(y))/2 < J} and D_x(J) ≤ d_x(t) + ϖ^m{W : 2J + c(x) - (W_1 + ... + W_(m-1)) < t}.'
+  - name: comparison_exponential
+    informal: (Comparison step with exponential errors) Under the conditions of comparison_inequalities put J* = (t - c(x) + ϖ_1 m)/2. For every real h ≥ 1, if J ≤ J* - h then d_x(t) ≤ D_x(J) + 2 exp(-2h²/m), and if J ≥ J* + h then d_x(t) ≥ D_x(J) - exp(-2h²/m).
+  - name: random_bit_profile_every_start
+    informal: '(Theorem 2, profile from every start) Let 0 < p < 1, p ≠ 1/2, q = |2p-1|, m = n-1 and a = b = p. As n → ∞, the difference |d_x(t) - erf(√(m g((t - c(h(x)))/(2m) + 1/4)/8))| tends to 0, uniformly over all update orders, all bijections h as in update_orders_conjugate, all starts x and all t ≥ 0. Here d_x(t) is the total variation distance from the start x to the equilibrium on the class occupied at time t, c is the clock, and g(y) = q^(2⌊y⌋) (1 - (1-q²){y}).'
+  - name: random_bit_orders
+    informal: '(Update orders for random bits) Let 0 < p < 1, with right wall 1. For every n ≥ 2 and every t ≥ 0 the largest total variation distance d_n(t), over all starts, to the uniform law on the parity class occupied at time t is the same for all update orders. For n = 2, the start 00 and one sweep, the distance to that law is |p - 1/2| in the order (1,2) and 1/2 in the order (2,1), and |p - 1/2| < 1/2.'
